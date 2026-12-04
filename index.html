@@ -75,9 +75,18 @@ header{
   z-index:2;
 }
 .brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
   font:700 22px 'Space Grotesk';
   letter-spacing:-1px;
   color:var(--navy);
+}
+.brand img{
+  display:block;
+  width:76px;
+  height:52px;
+  object-fit:contain;
 }
 .brand span{color:var(--red)}
 .edition{
@@ -437,6 +446,17 @@ footer strong{color:var(--navy)}
   border-radius:50%;
 }
 
+/* ISOTIPO EN TARJETA DE RESULTADO */
+.result-logo{
+  position:absolute;
+  top:27px;
+  right:30px;
+  z-index:2;
+  width:58px;
+  height:58px;
+  object-fit:contain;
+}
+
 .result-content{
   position:relative;
   z-index:1;
@@ -559,6 +579,12 @@ footer strong{color:var(--navy)}
     column-gap:4px;
     border-radius:22px;
   }
+  .result-logo{
+    width:45px;
+    height:45px;
+    top:18px;
+    right:19px;
+  }
   .resultcard h2{
     font-size:clamp(30px,8vw,43px);
     margin-top:29px;
@@ -577,10 +603,21 @@ footer strong{color:var(--navy)}
   footer{flex-direction:column}
 }
 @media(max-width:420px){
+  .brand img{
+    width:62px;
+    height:45px;
+  }
+  .brand{gap:8px;font-size:20px}
   .resultcard{
     grid-template-columns:minmax(0,1fr) 60px;
     padding:23px;
     border-radius:19px;
+  }
+  .result-logo{
+    width:39px;
+    height:39px;
+    top:14px;
+    right:15px;
   }
   .r-car{font-size:51px}
   .resultcard h2{font-size:30px}
@@ -591,7 +628,10 @@ footer strong{color:var(--navy)}
 <body>
 
 <header class="wrap">
-  <div class="brand">SUZUKI<span> MATCH</span></div>
+  <div class="brand">
+    <img src="Logo_Suzuki_vertical.png" alt="Suzuki">
+    <span>MATCH</span>
+  </div>
   <div class="edition">Descubre tu ADN · 2026</div>
 </header>
 
@@ -664,7 +704,7 @@ footer strong{color:var(--navy)}
 <div class="overlay" id="quizOverlay">
   <div class="quiz">
     <div class="quiztop">
-      <div class="brand">SUZUKI<span> MATCH</span></div>
+      <div class="brand">SUZUKI<span>MATCH</span></div>
       <button class="close" onclick="closeQuiz()">×</button>
     </div>
     <div class="progress"><div class="bar" id="bar"></div></div>
@@ -679,7 +719,7 @@ footer strong{color:var(--navy)}
 <div class="overlay" id="resultOverlay">
   <div class="result show">
     <div class="quiztop">
-      <div class="brand">SUZUKI<span> MATCH</span></div>
+      <div class="brand">SUZUKI<span>MATCH</span></div>
       <button class="close" onclick="closeResult()">×</button>
     </div>
     <div class="resultcard" id="resultcard"></div>
@@ -937,6 +977,7 @@ function showResult(){
  document.getElementById('quizOverlay').classList.remove('show');
 
  document.getElementById('resultcard').innerHTML=`
+  <img class="result-logo" src="S.png" alt="Suzuki">
   <div class="result-content">
    <div class="r-label">ESTE ES TU MATCH</div>
    <h2>${p.model}</h2>
@@ -972,8 +1013,8 @@ function shareProfile(){
  }else alert(msg);
 }
 
-/* DESCARGA: DEGRADADO Y ESQUINAS REDONDEADAS */
-function downloadCard(){
+/* DESCARGA: DEGRADADO, ESQUINAS REDONDEADAS E ISOTIPO */
+async function downloadCard(){
  const p=window.lastProfile;
  if(!p)return;
 
@@ -1010,6 +1051,25 @@ function downloadCard(){
  x.beginPath();
  x.arc(1080,1260,230,0,Math.PI*2);
  x.stroke();
+
+ /* Isotipo Suzuki */
+ const logo=new Image();
+ logo.src='S.png';
+
+ try{
+  if(!logo.complete){
+   await new Promise((resolve,reject)=>{
+    logo.onload=resolve;
+    logo.onerror=reject;
+   });
+  }else if(logo.naturalWidth===0){
+   throw new Error('No se pudo cargar el isotipo');
+  }
+
+  x.drawImage(logo,900,75,105,105);
+ }catch(error){
+  console.warn('No se pudo cargar el isotipo Suzuki en la descarga:',error);
+ }
 
  /* Etiqueta */
  x.fillStyle='#65C9E8';
