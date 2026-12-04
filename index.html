@@ -66,16 +66,71 @@ footer{padding:28px 0 42px;border-top:1px solid #252d38;color:#87919e;font-size:
 .back{background:transparent;border:0;color:#aab2bd;margin-top:22px;cursor:pointer;padding:10px 0}
 .result{display:none;width:min(760px,100%);margin:20px auto 60px}
 .result.show{display:block}
-.resultcard{border-radius:25px;overflow:hidden;padding:30px;background:linear-gradient(135deg,#123b56,#087eb5 58%,#17243c);color:#fff;position:relative;min-height:470px;border:1px solid #ffffff24}
-.resultcard:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff30;border-radius:50%;right:-130px;bottom:-180px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06}
-.r-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#d7f4ff}
-.resultcard h2{font:700 clamp(39px,7vw,70px)/.94 'Space Grotesk';letter-spacing:-4px;margin:32px 0 12px;max-width:540px}
-.resultcard .tagline{font-size:18px;font-weight:700;max-width:450px}
-.r-description{max-width:480px;margin-top:16px;line-height:1.6;font-size:14px;color:#e2edf4;position:relative;z-index:1}
-.r-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
-.pill{background:#0b1720;color:white;padding:10px 14px;border:1px solid #ffffff2b;border-radius:999px;font-size:11px;font-weight:700}
-.r-bottom{position:absolute;bottom:25px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:end;font-size:10px;font-weight:800;letter-spacing:1.4px;z-index:1;color:#d7f4ff}
-.r-car{font-size:105px;position:absolute;right:28px;bottom:74px;filter:drop-shadow(0 12px 8px #0005);z-index:1}
+.resultcard{
+  border-radius:25px;overflow:hidden;padding:34px;
+  background:linear-gradient(135deg,#123b56,#087eb5 58%,#17243c);
+  color:#fff;position:relative;min-height:570px;
+  border:1px solid #ffffff24
+}
+.resultcard:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff30;border-radius:50%;right:-130px;bottom:-180px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06;pointer-events:none}
+.r-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#d7f4ff;position:relative;z-index:1}
+.resultcard .r-model{
+  font:700 clamp(42px,7.5vw,68px)/1.02 'Space Grotesk';
+  letter-spacing:-3px;
+  margin:38px 0 30px;
+  max-width:620px;
+  overflow-wrap:anywhere;
+  position:relative;
+  z-index:1
+}
+.r-personality-label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#d7f4ff;
+  margin-bottom:8px;
+  position:relative;
+  z-index:1
+}
+.r-personality{
+  font:700 clamp(25px,4vw,36px)/1.15 'Space Grotesk';
+  letter-spacing:-1px;
+  margin-bottom:22px;
+  position:relative;
+  z-index:1
+}
+.resultcard .tagline{
+  font-size:17px;
+  font-weight:700;
+  max-width:450px;
+  line-height:1.4;
+  margin-top:8px;
+  position:relative;
+  z-index:1
+}
+.r-description{
+  max-width:490px;
+  margin-top:15px;
+  line-height:1.65;
+  font-size:14px;
+  color:#e2edf4;
+  position:relative;
+  z-index:1
+}
+.r-car{
+  font-size:105px;
+  position:absolute;
+  right:28px;
+  bottom:74px;
+  filter:drop-shadow(0 12px 8px #0005);
+  z-index:1
+}
+.r-bottom{
+  position:absolute;bottom:25px;left:34px;right:34px;
+  display:flex;justify-content:space-between;align-items:end;
+  font-size:10px;font-weight:800;letter-spacing:1.4px;
+  z-index:1;color:#d7f4ff
+}
 .result-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
 .secondary{background:#202630;color:white;border:1px solid #3b4654;border-radius:999px;padding:14px 20px;font-weight:700;cursor:pointer}
 .matchnote{background:#191d23;border:1px solid #2a313b;border-radius:16px;padding:19px;color:#aab2bd;line-height:1.6;font-size:13px}
@@ -92,10 +147,18 @@ footer{padding:28px 0 42px;border-top:1px solid #252d38;color:#87919e;font-size:
  .s2{right:0}
  .steps{grid-template-columns:1fr}
  .answers{grid-template-columns:1fr}
- .resultcard{min-height:520px;padding:24px}
- .resultcard h2{letter-spacing:-2.5px}
- .r-car{font-size:78px;right:15px;bottom:95px}
- .r-bottom{left:24px;right:24px}
+ .resultcard{min-height:680px;padding:25px}
+ .resultcard .r-model{
+   font-size:clamp(36px,9vw,54px);
+   letter-spacing:-2px;
+   margin:30px 0 27px;
+   max-width:100%
+ }
+ .r-personality{font-size:28px;margin-bottom:20px}
+ .resultcard .tagline{font-size:16px}
+ .r-description{font-size:13px;max-width:100%;padding-bottom:120px}
+ .r-car{font-size:78px;right:15px;bottom:85px}
+ .r-bottom{left:24px;right:24px;bottom:22px;font-size:9px}
  footer{flex-direction:column}
 }
 </style>
@@ -142,7 +205,7 @@ footer{padding:28px 0 42px;border-top:1px solid #252d38;color:#87919e;font-size:
 
 <footer class="wrap">
   <div>SUZUKI MATCH · TU ESTILO TIENE ADN SUZUKI</div>
-  <div>Experiencia conceptual · Comunidad en desarrollo</div>
+  <div>Experiencia conceptual · No afiliada a Spotify</div>
 </footer>
 
 <div class="overlay" id="quizOverlay">
@@ -180,82 +243,82 @@ const questions = [
   {
     q:"Te cancelan todos tus pendientes y tienes el día libre. ¿Qué haces?",
     a:[
-      ["Me escapo a algún lugar fuera de la ciudad.","Explorador","Jimny 3P"],
-      ["Aprovecho para hacer algo que tenía ganas de probar.","Versátil","Fronx"],
-      ["Me quedo en casa y disfruto no tener nada pendiente.","Práctico","Alto"],
-      ["Organizo algo para pasar el día con mi gente.","Familiar","XL7"]
+      ["Agarro mis cosas y me voy a descubrir algún lugar que no conozco.","Explorador","Jimny 3P"],
+      ["Aprovecho para recorrer algún barrio, visitar una tienda interesante o probar un lugar nuevo.","Urbano","Swift"],
+      ["Me dedico a algo que tenía pendiente y disfruto tener tiempo para mí.","Práctico","Celerio"],
+      ["Busco a alguien para compartir el día. ¡Un día libre se disfruta mejor acompañado!","Familiar","XL7"]
     ]
   },
   {
-    q:"¿Qué suele despertar más tu curiosidad?",
+    q:"¿Qué hace que una experiencia nueva te emocione?",
     a:[
-      ["Saber cómo funcionan las cosas.","Práctico","S-Presso"],
-      ["Descubrir nuevas ideas y tecnologías.","Innovador","Across"],
-      ["Conocer historias y personas diferentes.","Urbano","Baleno"],
-      ["Explorar lugares que no conozco.","Explorador","Jimny 5P"]
+      ["Que me permita aprender algo, probarlo y descubrir nuevas posibilidades.","Versátil","e-VITARA"],
+      ["Que tenga algo sorprendente, tecnológico o visualmente impresionante.","Innovador","Across"],
+      ["Que me permita conocer gente, descubrir ambientes y encontrar cosas interesantes.","Urbano","Baleno"],
+      ["Que me lleve a un lugar inesperado y me saque de la rutina.","Explorador","Jimny 5P"]
     ]
   },
   {
     q:"Cuando estás con tu grupo de amigos, normalmente eres quien…",
     a:[
-      ["Se asegura de que todos estén incluidos.","Familiar","XL7"],
-      ["Encuentra soluciones cuando algo se complica.","Práctico","S-Presso"],
-      ["Propone ideas fuera de lo común.","Innovador","Across"],
-      ["Se apunta a cualquier ocurrencia.","Versátil","Fronx"]
+      ["Se asegura de que todos estén incluidos y la estén pasando bien.","Familiar","XL7"],
+      ["Encuentra la manera más ingeniosa de resolver cualquier imprevisto.","Práctico","S-Presso"],
+      ["Propone algo diferente cuando todos hacen siempre lo mismo.","Innovador","Across"],
+      ["Se apunta a cualquier cosa y encuentra cómo disfrutarla.","Versátil","Fronx"]
     ]
   },
   {
-    q:"¿Qué cosa disfrutas especialmente en tu tiempo libre?",
+    q:"¿Qué pequeño detalle puede mejorar muchísimo tu día?",
     a:[
-      ["Disfrutar de mis gustos, sin tener que seguir ninguna rutina.","Urbano","Baleno"],
-      ["Organizar mis cosas y dejar todo en orden.","Práctico","Celerio"],
-      ["Aprender algo o dedicarme a algún proyecto personal.","Versátil","e-VITARA"],
-      ["Compartir tiempo con las personas que quiero.","Familiar","APV"]
+      ["Encontrar un lugar bonito, descubrir algo nuevo o darme un gusto.","Urbano","Dzire"],
+      ["Tener la libertad de cambiar de planes y dejarme sorprender.","Explorador","Jimny 3P"],
+      ["Compartir una buena conversación o un momento con mi gente.","Familiar","XL7"],
+      ["Resolver algo que tenía pendiente y sentir que aproveché bien el día.","Práctico","Alto"]
     ]
   },
   {
-    q:"Si tuvieras un fin de semana completamente libre, ¿qué elegirías?",
+    q:"Si pudieras elegir una experiencia para este fin de semana, ¿cuál sería?",
     a:[
-      ["Conocer un lugar interesante, aunque quede lejos.","Explorador","Jimny 5P"],
-      ["Hacer algo que nunca he probado.","Versátil","e-VITARA"],
-      ["Descansar, comer rico y olvidarme del reloj.","Práctico","Alto"],
-      ["Ir a un concierto, una feria o reunirme con amigos.","Urbano","Swift"]
+      ["Visitar un lugar con arquitectura, diseño y tecnología que me sorprenda.","Innovador","Across"],
+      ["Probar una actividad que nunca hice y mezclarla con alguno de mis hobbies.","Versátil","Fronx"],
+      ["Hacer una escapada espontánea sin tener todo organizado.","Explorador","Jimny 5P"],
+      ["Ir a un concierto, una feria o algún lugar con buena música y ambiente.","Urbano","Swift"]
     ]
   },
   {
-    q:"¿Qué suele influir más en tus decisiones?",
+    q:"¿Qué valoras más cuando eliges cómo hacer las cosas?",
     a:[
-      ["Tener todo bajo control y saber qué esperar.","Práctico","Celerio"],
-      ["Considerar cómo afecta a las personas que quiero.","Familiar","XL7"],
-      ["Tener varias alternativas antes de elegir.","Versátil","Fronx"],
-      ["Apostar por algo diferente a lo habitual.","Innovador","Across"]
+      ["Que tenga sentido, sea ingenioso y me permita aprovechar bien mis recursos.","Práctico","S-Presso"],
+      ["Que pueda compartirlo con las personas que quiero.","Familiar","APV"],
+      ["Que me dé distintas posibilidades y no me limite a una sola forma de hacer las cosas.","Versátil","Fronx"],
+      ["Que tenga buenos detalles, tecnología y una propuesta diferente.","Innovador","Across"]
     ]
   },
   {
-    q:"Cuando un día no sale como esperabas, ¿cómo reaccionas?",
+    q:"Cuando algo no sale como esperabas, ¿qué suele pasar?",
     a:[
-      ["Improviso y veo qué sucede.","Explorador","Jimny 3P"],
-      ["Cambio de enfoque y continúo.","Urbano","Swift"],
-      ["Me frustro y prefiero tomarme un tiempo.","Práctico","Celerio"],
-      ["Busco apoyo en alguien cercano.","Familiar","APV"]
+      ["Improviso y convierto el cambio en una oportunidad para vivir algo distinto.","Explorador","Jimny 3P"],
+      ["Busco otra alternativa y sigo adelante sin perder el ritmo.","Urbano","Swift"],
+      ["Analizo qué puedo hacer y encuentro una solución práctica.","Práctico","Celerio"],
+      ["Busco involucrar a los demás y encontrar una solución entre todos.","Familiar","APV"]
     ]
   },
   {
-    q:"Si pudieras elegir un ambiente para pasar el día, ¿cuál sería?",
+    q:"¿Qué frase se parece más a tu forma de ver la vida?",
     a:[
-      ["Una ciudad llena de movimiento.","Urbano","Dzire"],
-      ["Un paisaje rodeado de naturaleza.","Explorador","Jimny 3P"],
-      ["Un lugar cerca del mar.","Versátil","e-VITARA"],
-      ["Un espacio tranquilo y acogedor.","Práctico","Celerio"]
+      ["Siempre hay otra forma de hacer las cosas.","Versátil","e-VITARA"],
+      ["Lo que viene siempre puede sorprenderme.","Innovador","Across"],
+      ["Las mejores experiencias son las que compartimos.","Familiar","APV"],
+      ["Siempre hay algo interesante por descubrir en lo cotidiano.","Urbano","Baleno"]
     ]
   },
   {
-    q:"¿Qué te cuesta más dejar de lado cuando tienes que elegir?",
+    q:"¿Qué detalle hace que algo se gane tu preferencia?",
     a:[
-      ["Mi independencia y libertad.","Urbano","Dzire"],
-      ["La tranquilidad y comodidad que tanto disfruto.","Práctico","Alto"],
-      ["El tiempo con las personas que quiero.","Familiar","APV"],
-      ["Mi curiosidad por probar algo diferente.","Innovador","Across"]
+      ["Que sea sencillo, funcional y me facilite el día.","Práctico","Alto"],
+      ["Que tenga un diseño cuidado y una elegancia natural.","Urbano","Dzire"],
+      ["Que proponga una forma más consciente de hacer las cosas.","Versátil","e-VITARA"],
+      ["Que combine tecnología, diseño y una presencia que destaque.","Innovador","Across"]
     ]
   }
 ];
@@ -350,21 +413,17 @@ function startQuiz(){
   document.getElementById('quizOverlay').classList.add('show');
   renderQuestion();
 }
-
 function closeQuiz(){
   document.getElementById('quizOverlay').classList.remove('show');
 }
-
 function renderQuestion(){
   const q = questions[current];
   document.getElementById('qcount').textContent = `PREGUNTA ${current+1} DE ${questions.length}`;
   document.getElementById('bar').style.width = (current/questions.length*100)+'%';
   document.getElementById('question').textContent = q.q;
   document.getElementById('back').style.visibility = current===0 ? 'hidden' : 'visible';
-
   const box = document.getElementById('answers');
   box.innerHTML = '';
-
   q.a.forEach(([label, archetype, model])=>{
     const b = document.createElement('button');
     b.className = 'answer';
@@ -373,10 +432,8 @@ function renderQuestion(){
     box.appendChild(b);
   });
 }
-
 function choose(archetype, model){
   answers[current] = {archetype, model};
-
   if(current < questions.length-1){
     current++;
     renderQuestion();
@@ -384,14 +441,12 @@ function choose(archetype, model){
     showResult();
   }
 }
-
 function prevQuestion(){
   if(current>0){
     current--;
     renderQuestion();
   }
 }
-
 function showResult(){
   const archetypeTotals = {};
   const archetypeScores = {};
@@ -400,15 +455,12 @@ function showResult(){
   const latestArchetype = {};
   const latestModel = {};
 
-  // Cuenta cuántas oportunidades tiene cada arquetipo y modelo.
   questions.forEach(q=>{
     q.a.forEach(([, archetype, model])=>{
       archetypeTotals[archetype] = (archetypeTotals[archetype]||0)+1;
       modelTotals[model] = (modelTotals[model]||0)+1;
     });
   });
-
-  // Cuenta las respuestas elegidas por la persona.
   answers.forEach((answer, index)=>{
     archetypeScores[answer.archetype] = (archetypeScores[answer.archetype]||0)+1;
     modelScores[answer.model] = (modelScores[answer.model]||0)+1;
@@ -416,82 +468,68 @@ function showResult(){
     latestModel[answer.model] = index;
   });
 
-  // Primera etapa: identifica el arquetipo con mayor proporción de respuestas.
   const archetypes = Object.keys(archetypeTotals);
   const winningArchetype = archetypes.sort((a,b)=>{
-    const scoreA = (archetypeScores[a]||0)/archetypeTotals[a];
-    const scoreB = (archetypeScores[b]||0)/archetypeTotals[b];
-
+    const scoreA = (archetypeScores[a]||0) * (6/archetypeTotals[a]);
+    const scoreB = (archetypeScores[b]||0) * (6/archetypeTotals[b]);
     if(scoreB!==scoreA) return scoreB-scoreA;
-
-    // En caso de empate, prioriza la respuesta más reciente de ese arquetipo.
+    if((archetypeScores[b]||0)!==(archetypeScores[a]||0)) return (archetypeScores[b]||0)-(archetypeScores[a]||0);
     return (latestArchetype[b]??-1)-(latestArchetype[a]??-1);
   })[0];
 
-  // Segunda etapa: compara únicamente los modelos del arquetipo ganador.
-  const candidateModels = Object.keys(modelTotals)
-    .filter(model=>profiles[model].archetype===winningArchetype);
-
+  const candidateModels = Object.keys(modelTotals).filter(model=>profiles[model].archetype===winningArchetype);
   const winningModel = candidateModels.sort((a,b)=>{
     const scoreA = (modelScores[a]||0)/modelTotals[a];
     const scoreB = (modelScores[b]||0)/modelTotals[b];
-
     if(scoreB!==scoreA) return scoreB-scoreA;
-
-    // En caso de empate, prioriza la respuesta más reciente de ese modelo.
+    if((modelScores[b]||0)!==(modelScores[a]||0)) return (modelScores[b]||0)-(modelScores[a]||0);
     return (latestModel[b]??-1)-(latestModel[a]??-1);
   })[0];
 
   const p = profiles[winningModel];
-
   document.getElementById('quizOverlay').classList.remove('show');
-
   const card = document.getElementById('resultcard');
   card.style.background = `linear-gradient(135deg,${p.color},#123f5b 72%,#111b2a)`;
   card.innerHTML = `
     <div class="r-label">SUZUKI MATCH · TU ESTILO TIENE ADN SUZUKI</div>
-    <h2>${p.name}</h2>
+
+    <h2 class="r-model">${p.model}</h2>
+
+    <div class="r-personality-label">TU PERSONALIDAD</div>
+    <div class="r-personality">${p.personality.toUpperCase()}</div>
+
     <div class="tagline">${p.line}</div>
     <div class="r-description">${p.desc}</div>
-    <div class="r-meta">
-      <span class="pill">${p.model}</span>
-      <span class="pill">TU PERSONALIDAD: ${p.personality.toUpperCase()}</span>
-    </div>
-    <div class="r-car">${p.car}</div>
-    <div class="r-bottom"><span>TU ESTILO TIENE ADN SUZUKI.</span><span>SUZUKI MATCH ↗</span></div>`;
 
+    <div class="r-car">${p.car}</div>
+    <div class="r-bottom">
+      <span>TU ESTILO TIENE ADN SUZUKI.</span>
+      <span>SUZUKI MATCH ↗</span>
+    </div>`;
   document.getElementById('resultOverlay').classList.add('show');
   window.lastProfile = p;
   window.lastModel = winningModel;
   document.getElementById('bar').style.width = '100%';
 }
-
 function closeResult(){
   document.getElementById('resultOverlay').classList.remove('show');
 }
-
 function restart(){
   closeResult();
   startQuiz();
 }
-
 function shareProfile(){
   const p = window.lastProfile;
   if(!p) return;
-
   const msg = `Mi personalidad Suzuki es ${p.name}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
-
   if(navigator.share){
     navigator.share({title:'Mi Suzuki Match',text:msg}).catch(()=>{});
   }else if(navigator.clipboard){
-    navigator.clipboard.writeText(msg)
-      .then(()=>alert('¡Texto copiado! Ya puedes compartirlo.'))
-      .catch(()=>alert(msg));
+    navigator.clipboard.writeText(msg).then(()=>alert('¡Texto copiado! Ya puedes compartirlo.')).catch(()=>alert(msg));
   }else{
     alert(msg);
   }
 }
-
 function downloadCard(){
   const p = window.lastProfile;
   if(!p) return;
@@ -499,12 +537,11 @@ function downloadCard(){
   const c = document.createElement('canvas');
   c.width = 1080;
   c.height = 1350;
-
   const x = c.getContext('2d');
+
   const g = x.createLinearGradient(0,0,1080,1350);
   g.addColorStop(0,p.color);
   g.addColorStop(1,'#111b2a');
-
   x.fillStyle = g;
   x.fillRect(0,0,1080,1350);
 
@@ -512,20 +549,41 @@ function downloadCard(){
   x.font='bold 30px Arial';
   x.fillText('SUZUKI MATCH · TU ESTILO TIENE ADN SUZUKI',70,95);
 
-  x.font='bold 82px Arial';
-  const words=p.name.split(' ');
-  words.forEach((w,i)=>x.fillText(w,70,300+i*95));
-
-  x.font='bold 38px Arial';
-  x.fillText(p.line,70,650,{maxWidth:900});
-
-  x.font='190px Arial';
-  x.fillText(p.car,700,1010);
-
-  x.font='bold 34px Arial';
-  x.fillText(p.model,70,1110);
+  x.font='bold 76px Arial';
+  x.fillText(p.model,70,300,{maxWidth:940});
 
   x.font='bold 27px Arial';
+  x.fillStyle='#d7f4ff';
+  x.fillText('TU PERSONALIDAD',70,405);
+
+  x.font='bold 54px Arial';
+  x.fillStyle='#ffffff';
+  x.fillText(p.personality.toUpperCase(),70,475,{maxWidth:900});
+
+  x.font='bold 36px Arial';
+  x.fillText(p.line,70,590,{maxWidth:900});
+
+  x.font='26px Arial';
+  const words=p.desc.split(' ');
+  let line='';
+  let y=680;
+  const maxWidth=850;
+  for(let n=0;n<words.length;n++){
+    const testLine=line+words[n]+' ';
+    if(x.measureText(testLine).width>maxWidth && n>0){
+      x.fillText(line,70,y);
+      line=words[n]+' ';
+      y+=42;
+    }else{
+      line=testLine;
+    }
+  }
+  x.fillText(line,70,y);
+
+  x.font='170px Arial';
+  x.fillText(p.car,760,1080);
+
+  x.font='bold 30px Arial';
   x.fillText('TU ESTILO TIENE ADN SUZUKI  ·  #SUZUKIMATCH',70,1260);
 
   const a=document.createElement('a');
