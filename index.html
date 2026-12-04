@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F5F3EF">
+<meta name="theme-color" content="#F4F6F7">
 <title>Suzuki Match</title>
 
 <style>
@@ -35,7 +35,7 @@ body{
 button{font-family:inherit;cursor:pointer}
 .wrap{width:min(1120px,92%);margin:auto}
 
-/* GRÁFICA DE FONDO: trama sutil */
+/* TRAMA GENERAL DEL HOME */
 body:before{
   content:"";
   position:fixed;
@@ -44,9 +44,9 @@ body:before{
   pointer-events:none;
   opacity:.34;
   background-image:
-    radial-gradient(circle, #176B9A30 1px, transparent 1.5px),
-    linear-gradient(135deg, transparent 49.7%, #65C9E815 50%, transparent 50.3%);
-  background-size:18px 18px, 100% 100%;
+    radial-gradient(circle,#176B9A30 1px,transparent 1.5px),
+    linear-gradient(135deg,transparent 49.7%,#65C9E815 50%,transparent 50.3%);
+  background-size:18px 18px,100% 100%;
   mask-image:linear-gradient(to bottom,#000 0%,transparent 78%);
 }
 .pattern-lines{
@@ -55,9 +55,13 @@ body:before{
   overflow:hidden;
   pointer-events:none;
   z-index:0;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 35px, #176B9A0D 36px 37px, transparent 38px 72px);
-  mask-image:linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  background:repeating-linear-gradient(
+    135deg,
+    transparent 0 35px,
+    #176B9A0D 36px 37px,
+    transparent 38px 72px
+  );
+  mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);
 }
 .pattern-lines:before,.pattern-lines:after{content:none}
 
@@ -155,7 +159,7 @@ header{
   margin-top:18px;
 }
 
-/* TARJETA DEL AUTO */
+/* TARJETA DEL AUTO EN HOME */
 .art{
   height:485px;
   display:flex;
@@ -272,10 +276,7 @@ header{
   color:var(--red);
   font:700 30px 'Space Grotesk';
 }
-.step h3{
-  margin:15px 0 8px;
-  color:var(--navy);
-}
+.step h3{margin:15px 0 8px;color:var(--navy)}
 .step p{
   margin:0;
   font-size:13px;
@@ -381,99 +382,127 @@ footer strong{color:var(--navy)}
   margin-top:15px;
 }
 
-/* RESULTADO */
+/* TARJETA DE RESULTADO - ESTILO EDITORIAL */
 .result{
   display:none;
   width:min(760px,100%);
   margin:20px auto 60px;
 }
 .result.show{display:block}
+
 .resultcard{
   position:relative;
+  isolation:isolate;
   overflow:hidden;
-  min-height:480px;
-  padding:38px;
+  min-height:500px;
+  padding:42px;
   color:white;
-  background:var(--navy);
+  background:
+    linear-gradient(125deg,#102A43 0%,#102A43 62%,#173D5B 100%);
   border:0;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 120px;
-  column-gap:18px;
+  grid-template-columns:minmax(0,1fr) 150px;
+  column-gap:12px;
   align-items:stretch;
+  box-shadow:0 22px 50px #102A4325;
 }
+
+/* Formas gráficas propias: sin las rayas del home */
 .resultcard:before{
   content:"";
   position:absolute;
-  inset:0;
-  opacity:.11;
-  background:repeating-linear-gradient(135deg,transparent 0 34px,#fff 35px 36px,transparent 37px 70px);
+  z-index:-1;
+  width:390px;
+  height:390px;
+  right:-155px;
+  top:-155px;
+  border-radius:50%;
+  background:var(--red);
+  opacity:.95;
 }
 .resultcard:after{
   content:"";
   position:absolute;
-  width:7px;
-  top:0;
-  bottom:0;
-  right:0;
-  background:linear-gradient(var(--sky),var(--red));
+  z-index:-1;
+  width:260px;
+  height:260px;
+  right:-85px;
+  bottom:-145px;
+  border:42px solid #65C9E830;
+  border-radius:50%;
 }
+
 .result-content{
   position:relative;
   z-index:1;
   grid-column:1;
   min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
 }
 .r-label{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
   font-size:10px;
   font-weight:800;
-  letter-spacing:2px;
+  letter-spacing:2.2px;
   color:var(--sky);
-  margin-bottom:30px;
+  text-transform:uppercase;
+}
+.r-label:before{
+  content:"";
+  width:23px;
+  height:3px;
+  background:var(--sky);
 }
 .resultcard h2{
-  font:700 clamp(35px,6vw,55px)/1 'Space Grotesk';
-  letter-spacing:-2px;
-  margin:12px 0 0;
-  max-width:540px;
+  font:700 clamp(32px,5.2vw,52px)/.98 'Space Grotesk';
+  letter-spacing:-2.5px;
+  margin:34px 0 18px;
+  max-width:510px;
   overflow-wrap:anywhere;
+  color:#fff;
 }
-.r-personality-label{
-  margin-top:30px;
-  color:var(--sky);
-  font-size:10px;
+.r-personality{
+  display:inline-block;
+  max-width:100%;
+  padding:11px 14px;
+  background:var(--sky);
+  color:var(--navy);
+  font-size:12px;
+  line-height:1.4;
   font-weight:800;
-  letter-spacing:2px;
+  letter-spacing:.8px;
 }
 .r-description{
-  max-width:520px;
-  margin-top:18px;
+  max-width:490px;
+  margin-top:23px;
   font-size:14px;
   line-height:1.7;
   color:#E6EAF0;
 }
-.r-meta{margin-top:24px}
 .r-bottom{
-  display:flex;
-  justify-content:flex-start;
-  margin-top:34px;
-  padding-top:18px;
-  border-top:1px solid #FFFFFF30;
+  margin-top:auto;
+  padding-top:35px;
   font-size:10px;
   font-weight:800;
-  letter-spacing:1.5px;
-  color:#B8C2D0;
+  letter-spacing:1.8px;
+  color:#FFFFFFB8;
 }
 .r-car{
   position:relative;
   grid-column:2;
   grid-row:1;
-  align-self:end;
+  align-self:center;
   justify-self:center;
   z-index:1;
-  font-size:82px;
+  font-size:105px;
   line-height:1;
-  margin-bottom:54px;
-  filter:drop-shadow(0 12px 6px #0008);
+  margin-top:90px;
+  filter:drop-shadow(0 14px 8px #0008);
+  transform:rotate(-8deg);
 }
 .result-actions{
   display:flex;
@@ -517,25 +546,35 @@ footer strong{color:var(--navy)}
   .steps{grid-template-columns:1fr}
   .answers{grid-template-columns:1fr}
   .resultcard{
-    padding:27px;
-    grid-template-columns:1fr;
-    row-gap:12px;
+    padding:29px;
+    grid-template-columns:minmax(0,1fr) 85px;
+    min-height:520px;
+    column-gap:4px;
   }
-  .r-label{margin-bottom:25px}
   .resultcard h2{
-    font-size:clamp(32px,8vw,46px);
+    font-size:clamp(30px,8vw,43px);
+    margin-top:29px;
   }
-  .r-personality-label{margin-top:25px}
+  .r-personality{font-size:10px;padding:10px}
+  .r-description{font-size:13px;line-height:1.6}
   .r-car{
-    grid-column:1;
-    grid-row:2;
-    justify-self:end;
-    align-self:auto;
-    font-size:68px;
-    margin:0 4px 0 0;
+    grid-column:2;
+    grid-row:1;
+    align-self:end;
+    justify-self:center;
+    font-size:65px;
+    margin:0 0 58px;
   }
-  .r-bottom{margin-top:24px}
+  .r-bottom{margin-top:auto;padding-top:28px}
   footer{flex-direction:column}
+}
+@media(max-width:420px){
+  .resultcard{
+    grid-template-columns:minmax(0,1fr) 60px;
+    padding:23px;
+  }
+  .r-car{font-size:51px}
+  .resultcard h2{font-size:30px}
 }
 </style>
 </head>
@@ -620,7 +659,6 @@ footer strong{color:var(--navy)}
   <div>Experiencia conceptual</div>
 </footer>
 
-
 <!-- TEST -->
 <div class="overlay" id="quizOverlay">
   <div class="quiz">
@@ -635,7 +673,6 @@ footer strong{color:var(--navy)}
     <button class="back" id="back" onclick="prevQuestion()">← Volver</button>
   </div>
 </div>
-
 
 <!-- RESULTADO -->
 <div class="overlay" id="resultOverlay">
@@ -659,7 +696,6 @@ footer strong{color:var(--navy)}
     </div>
   </div>
 </div>
-
 
 <script>
 const questions = [
@@ -904,16 +940,11 @@ function showResult(){
 
  document.getElementById('resultcard').innerHTML=`
   <div class="result-content">
-   <div class="r-label">TU RESULTADO SUZUKI MATCH</div>
+   <div class="r-label">ESTE ES TU MATCH</div>
    <h2>${p.model}</h2>
-   <div class="r-personality-label">TU PERSONALIDAD</div>
-   <div class="r-description">
-    <strong style="display:block;font-family:'Space Grotesk';font-size:clamp(21px,3vw,27px);line-height:1.15;color:#65C9E8;margin-bottom:15px;">${p.name}</strong>
-    ${p.desc}
-   </div>
-   <div class="r-bottom">
-    <span>HAY ALGO DE SUZUKI EN TI.</span>
-   </div>
+   <div class="r-personality">TU PERSONALIDAD: ${p.name}</div>
+   <div class="r-description">${p.desc}</div>
+   <div class="r-bottom">HAY ALGO DE SUZUKI EN TI.</div>
   </div>
   <div class="r-car">${p.car}</div>
  `;
@@ -923,6 +954,7 @@ function showResult(){
  window.lastModel=winningModel;
  document.getElementById('bar').style.width='100%';
 }
+
 function closeResult(){
  document.getElementById('resultOverlay').classList.remove('show');
 }
@@ -934,7 +966,7 @@ function restart(){
 function shareProfile(){
  const p=window.lastProfile;
  if(!p)return;
- const msg=`Mi Suzuki Match es ${p.name}. Mi familia es ${p.archetype} y mi personalidad es ${p.personality}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
+ const msg=`Mi Suzuki Match es ${p.model}. Mi personalidad es ${p.name}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
  if(navigator.share){
   navigator.share({title:'Mi Suzuki Match',text:msg}).catch(()=>{});
  }else if(navigator.clipboard){
@@ -942,60 +974,111 @@ function shareProfile(){
  }else alert(msg);
 }
 
+/* DESCARGA: MISMO LENGUAJE VISUAL QUE LA TARJETA */
 function downloadCard(){
  const p=window.lastProfile;
  if(!p)return;
 
  const c=document.createElement('canvas');
- c.width=1080;c.height=1350;
+ c.width=1080;
+ c.height=1350;
  const x=c.getContext('2d');
 
+ /* Fondo */
  const g=x.createLinearGradient(0,0,1080,1350);
- g.addColorStop(0,'#E60012');
- g.addColorStop(.42,'#071B36');
- g.addColorStop(1,'#071B36');
- x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ g.addColorStop(0,'#102A43');
+ g.addColorStop(.7,'#102A43');
+ g.addColorStop(1,'#173D5B');
+ x.fillStyle=g;
+ x.fillRect(0,0,1080,1350);
 
- x.strokeStyle='rgba(255,255,255,.13)';
- x.lineWidth=2;
- for(let i=-500;i<1500;i+=65){
-  x.beginPath();x.moveTo(i,0);x.lineTo(i+900,1350);x.stroke();
- }
+ /* Formas gráficas, sin tramado */
+ x.fillStyle='#D92735';
+ x.beginPath();
+ x.arc(1040,40,330,0,Math.PI*2);
+ x.fill();
 
- x.fillStyle='#FFFFFF';
- x.font='bold 32px Arial';
- x.fillText('SUZUKI MATCH',70,90);
+ x.strokeStyle='rgba(101,201,232,.22)';
+ x.lineWidth=42;
+ x.beginPath();
+ x.arc(1050,1240,230,0,Math.PI*2);
+ x.stroke();
+
+ /* Etiqueta superior */
+ x.fillStyle='#65C9E8';
+ x.fillRect(72,110,42,6);
 
  x.fillStyle='#65C9E8';
- x.font='bold 26px Arial';
- x.fillText('TU FAMILIA',70,220);
+ x.font='bold 27px Arial';
+ x.fillText('ESTE ES TU MATCH',72,165);
 
+ /* Modelo protagonista */
  x.fillStyle='#FFFFFF';
- x.font='bold 45px Arial';
- x.fillText(p.archetype.toUpperCase(),70,280);
+ x.font='bold 76px Arial';
 
- x.font='bold 65px Arial';
- const words=p.name.split(' ');
- let y=420;
- words.forEach(word=>{x.fillText(word,70,y);y+=78;});
+ const modelWords=p.model.split(' ');
+ let modelLines=[];
+ let modelLine='';
+
+ modelWords.forEach(word=>{
+  const test=modelLine?modelLine+' '+word:word;
+  if(x.measureText(test).width>850 && modelLine){
+   modelLines.push(modelLine);
+   modelLine=word;
+  }else{
+   modelLine=test;
+  }
+ });
+ if(modelLine)modelLines.push(modelLine);
+
+ let y=350;
+ modelLines.forEach(line=>{
+  x.fillText(line,72,y);
+  y+=92;
+ });
+
+ /* Personalidad */
+ const personalityY=y+35;
+ x.font='bold 27px Arial';
+ const personalityText='TU PERSONALIDAD: '+p.name;
+ const pillWidth=Math.min(x.measureText(personalityText).width+54,900);
 
  x.fillStyle='#65C9E8';
+ x.fillRect(72,personalityY-38,pillWidth,62);
+
+ x.fillStyle='#102A43';
+ x.fillText(personalityText,98,personalityY);
+
+ /* Descripción breve */
+ x.fillStyle='#E6EAF0';
+ x.font='27px Arial';
+
+ const description=p.desc;
+ const words=description.split(' ');
+ const maxWidth=820;
+ let line='';
+ let descY=personalityY+115;
+
+ words.forEach(word=>{
+  const test=line?line+' '+word:word;
+  if(x.measureText(test).width>maxWidth && line){
+   x.fillText(line,72,descY);
+   line=word;
+   descY+=42;
+  }else{
+   line=test;
+  }
+ });
+ if(line)x.fillText(line,72,descY);
+
+ /* Vehículo */
+ x.font='170px Arial';
+ x.fillText(p.car,760,1080);
+
+ /* Cierre */
+ x.fillStyle='#FFFFFF';
  x.font='bold 29px Arial';
- x.fillText('TU PERSONALIDAD: '+p.personality.toUpperCase(),70,y+20);
-
- x.fillStyle='#FFFFFF';
- x.font='bold 33px Arial';
- x.fillText(p.line,70,y+110,900);
-
- x.font='160px Arial';
- x.fillText(p.car,760,1030);
-
- x.font='bold 30px Arial';
- x.fillText(p.model,70,1110);
-
- x.fillStyle='#FFFFFF';
- x.font='bold 25px Arial';
- x.fillText('HAY ALGO DE SUZUKI EN TI.',70,1260);
+ x.fillText('HAY ALGO DE SUZUKI EN TI.',72,1250);
 
  const a=document.createElement('a');
  a.download='mi-suzuki-match.png';
