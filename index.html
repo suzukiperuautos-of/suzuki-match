@@ -74,6 +74,25 @@ header{
   position:relative;
   z-index:2;
 }
+.home-brand{
+  display:flex;
+  align-items:center;
+}
+.home-brand img{
+  display:block;
+  width:86px;
+  height:58px;
+  object-fit:contain;
+}
+.edition{
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:800;
+}
+
+/* MARCA EN TEST Y RESULTADOS */
 .brand{
   display:flex;
   align-items:center;
@@ -82,20 +101,7 @@ header{
   letter-spacing:-1px;
   color:var(--navy);
 }
-.brand img{
-  display:block;
-  width:76px;
-  height:52px;
-  object-fit:contain;
-}
 .brand span{color:var(--red)}
-.edition{
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:var(--muted);
-  font-weight:800;
-}
 
 /* HOME */
 .hero{
@@ -391,7 +397,7 @@ footer strong{color:var(--navy)}
   margin-top:15px;
 }
 
-/* RESULTADO: DEGRADADO + BORDES REDONDEADOS */
+/* RESULTADO */
 .result{
   display:none;
   width:min(760px,100%);
@@ -408,10 +414,10 @@ footer strong{color:var(--navy)}
   color:white;
   background:linear-gradient(
     125deg,
-    #D92735 0%,
-    #A9233B 23%,
-    #173653 58%,
-    #071B36 100%
+    #071B36 0%,
+    #173653 42%,
+    #A9233B 76%,
+    #D92735 100%
   );
   border:0;
   border-radius:26px;
@@ -422,7 +428,7 @@ footer strong{color:var(--navy)}
   box-shadow:0 24px 55px #102A4330;
 }
 
-/* Detalles gráficos integrados al degradado */
+/* BRILLO CELESTE A LA DERECHA */
 .resultcard:before{
   content:"";
   position:absolute;
@@ -446,11 +452,12 @@ footer strong{color:var(--navy)}
   border-radius:50%;
 }
 
-/* ISOTIPO EN TARJETA DE RESULTADO */
+/* ISOTIPO ARRIBA A LA IZQUIERDA */
 .result-logo{
   position:absolute;
   top:27px;
-  right:30px;
+  left:30px;
+  right:auto;
   z-index:2;
   width:58px;
   height:58px;
@@ -462,6 +469,7 @@ footer strong{color:var(--navy)}
   z-index:1;
   grid-column:1;
   min-width:0;
+  padding-top:75px;
   display:flex;
   flex-direction:column;
   align-items:flex-start;
@@ -557,6 +565,15 @@ footer strong{color:var(--navy)}
 .matchnote strong{color:var(--navy)}
 
 @media(max-width:760px){
+  header{padding:19px 0}
+  .home-brand img{
+    width:76px;
+    height:52px;
+  }
+  .edition{
+    font-size:9px;
+    letter-spacing:1.3px;
+  }
   .hero{
     grid-template-columns:1fr;
     padding-top:35px;
@@ -583,8 +600,10 @@ footer strong{color:var(--navy)}
     width:45px;
     height:45px;
     top:18px;
-    right:19px;
+    left:19px;
+    right:auto;
   }
+  .result-content{padding-top:65px}
   .resultcard h2{
     font-size:clamp(30px,8vw,43px);
     margin-top:29px;
@@ -602,12 +621,16 @@ footer strong{color:var(--navy)}
   .r-bottom{margin-top:auto;padding-top:28px}
   footer{flex-direction:column}
 }
+
 @media(max-width:420px){
-  .brand img{
-    width:62px;
-    height:45px;
+  .home-brand img{
+    width:68px;
+    height:47px;
   }
-  .brand{gap:8px;font-size:20px}
+  .edition{
+    font-size:8px;
+    letter-spacing:1px;
+  }
   .resultcard{
     grid-template-columns:minmax(0,1fr) 60px;
     padding:23px;
@@ -617,8 +640,10 @@ footer strong{color:var(--navy)}
     width:39px;
     height:39px;
     top:14px;
-    right:15px;
+    left:15px;
+    right:auto;
   }
+  .result-content{padding-top:58px}
   .r-car{font-size:51px}
   .resultcard h2{font-size:30px}
 }
@@ -628,9 +653,8 @@ footer strong{color:var(--navy)}
 <body>
 
 <header class="wrap">
-  <div class="brand">
+  <div class="home-brand">
     <img src="Logo_Suzuki_vertical.png" alt="Suzuki">
-    <span>MATCH</span>
   </div>
   <div class="edition">Descubre tu ADN · 2026</div>
 </header>
@@ -1025,34 +1049,35 @@ async function downloadCard(){
 
  const radius=54;
 
- /* Recorte redondeado: las esquinas quedan transparentes */
+ /* RECORTE REDONDEADO */
  x.beginPath();
  x.roundRect(0,0,c.width,c.height,radius);
  x.clip();
 
- /* Degradado principal */
+ /* DEGRADADO INVERTIDO: OSCURO A LA IZQUIERDA, ROJO A LA DERECHA */
  const g=x.createLinearGradient(0,0,1080,1350);
- g.addColorStop(0,'#D92735');
- g.addColorStop(.22,'#A9233B');
- g.addColorStop(.52,'#173653');
- g.addColorStop(1,'#071B36');
+ g.addColorStop(0,'#071B36');
+ g.addColorStop(.42,'#173653');
+ g.addColorStop(.76,'#A9233B');
+ g.addColorStop(1,'#D92735');
  x.fillStyle=g;
  x.fillRect(0,0,1080,1350);
 
- /* Luz y formas decorativas */
+ /* LUZ CELESTE EN LA PARTE SUPERIOR DERECHA */
  const glow=x.createRadialGradient(930,130,20,930,130,460);
  glow.addColorStop(0,'rgba(101,201,232,.34)');
  glow.addColorStop(1,'rgba(101,201,232,0)');
  x.fillStyle=glow;
  x.fillRect(450,0,630,650);
 
+ /* FORMAS DECORATIVAS */
  x.strokeStyle='rgba(255,255,255,.13)';
  x.lineWidth=38;
  x.beginPath();
  x.arc(1080,1260,230,0,Math.PI*2);
  x.stroke();
 
- /* Isotipo Suzuki */
+ /* ISOTIPO SUZUKI ARRIBA A LA IZQUIERDA */
  const logo=new Image();
  logo.src='S.png';
 
@@ -1066,20 +1091,20 @@ async function downloadCard(){
    throw new Error('No se pudo cargar el isotipo');
   }
 
-  x.drawImage(logo,900,75,105,105);
+  x.drawImage(logo,72,55,105,105);
  }catch(error){
   console.warn('No se pudo cargar el isotipo Suzuki en la descarga:',error);
  }
 
- /* Etiqueta */
+ /* ETIQUETA */
  x.fillStyle='#65C9E8';
- x.fillRect(72,110,42,6);
+ x.fillRect(72,185,42,6);
 
  x.fillStyle='#FFFFFF';
  x.font='bold 27px Arial';
- x.fillText('ESTE ES TU MATCH',72,165);
+ x.fillText('ESTE ES TU MATCH',72,225);
 
- /* Modelo */
+ /* MODELO */
  x.fillStyle='#FFFFFF';
  x.font='bold 76px Arial';
 
@@ -1104,7 +1129,7 @@ async function downloadCard(){
   y+=92;
  });
 
- /* Personalidad */
+ /* PERSONALIDAD */
  const personalityY=y+35;
  x.font='bold 27px Arial';
  const personalityText='TU PERSONALIDAD: '+p.name;
@@ -1118,7 +1143,7 @@ async function downloadCard(){
  x.fillStyle='#102A43';
  x.fillText(personalityText,98,personalityY);
 
- /* Descripción */
+ /* DESCRIPCIÓN */
  x.fillStyle='#FFFFFFE8';
  x.font='27px Arial';
 
@@ -1139,11 +1164,11 @@ async function downloadCard(){
  });
  if(line)x.fillText(line,72,descY);
 
- /* Vehículo */
+ /* VEHÍCULO */
  x.font='170px Arial';
  x.fillText(p.car,760,1080);
 
- /* Cierre */
+ /* CIERRE */
  x.fillStyle='#FFFFFF';
  x.font='bold 29px Arial';
  x.fillText('HAY ALGO DE SUZUKI EN TI.',72,1250);
