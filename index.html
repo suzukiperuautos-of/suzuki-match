@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -42,437 +43,495 @@ button{font-family:inherit}
 .s1{top:48px;left:0;transform:rotate(-8deg)}
 .s2{bottom:52px;right:0;background:var(--red);color:white;transform:rotate(7deg)}
 .section{padding:70px 0}
-.section h2{font:700 clamp(34px,5vw,56px)/1.03 'Space Grotesk';letter-spacing:-2px;margin:0 0 18px}
-.section-intro{color:#aab2bd;line-height:1.7;max-width:650px}
-.quiz-shell{max-width:780px;margin:0 auto}
-.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#aab2bd;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.progress{height:5px;background:#303844;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;background:var(--blue);width:0;transition:width .35s}
-.question-card{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px)}
-.question-number{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.question-card h2{font:700 clamp(25px,4vw,36px)/1.15 'Space Grotesk';letter-spacing:-1px;margin:14px 0 28px}
-.answers{display:grid;gap:12px}
-.answer{width:100%;text-align:left;border:1px solid #38414e;background:#202630;color:#f5f7fa;border-radius:15px;padding:18px 20px;font-size:15px;line-height:1.5;cursor:pointer;transition:.2s}
-.answer:hover{border-color:var(--blue);background:#202e39;transform:translateY(-2px)}
-.answer.selected{border-color:var(--blue);background:#073b53;box-shadow:0 0 0 1px var(--blue) inset}
-.quiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}
-.secondary{border:1px solid #3b4654;background:transparent;color:#dce2e9;border-radius:999px;padding:13px 20px;font-weight:700;cursor:pointer}
-.secondary:disabled{opacity:.35;cursor:not-allowed}
-.next{border:0;background:var(--blue);color:#06131a;border-radius:999px;padding:13px 23px;font-weight:800;cursor:pointer}
-.next:disabled{opacity:.35;cursor:not-allowed}
-.result{display:none;max-width:900px;margin:0 auto}
-.result-card{position:relative;overflow:hidden;border-radius:28px;padding:clamp(25px,5vw,55px);background:linear-gradient(145deg,#173b52,#151d29 75%);border:1px solid #ffffff25}
-.result-kicker{font-size:12px;letter-spacing:2px;color:#8edfff;font-weight:800;text-transform:uppercase}
-.result-card h2{font:700 clamp(42px,8vw,76px)/.95 'Space Grotesk';letter-spacing:-4px;margin:18px 0}
-.result-model{font-size:17px;font-weight:800;color:#8edfff}
-.result-line{font-size:20px;line-height:1.5;max-width:600px;margin:25px 0}
-.result-description{font-size:15px;line-height:1.8;color:#d0d8e1;max-width:700px}
-.result-car{font-size:100px;position:absolute;right:35px;bottom:25px;opacity:.8}
-.result-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.result-actions button{border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer}
-.restart{border:1px solid #536170;background:transparent;color:white}
-.share{border:0;background:var(--blue);color:#06131a}
-.download{border:0;background:#f5f7fa;color:#101216}
-.note{font-size:12px;color:#8e99a7;line-height:1.6;margin-top:20px}
-footer{border-top:1px solid #303844;padding:30px 0;color:#788391;font-size:12px;text-align:center}
+.section h2{font:700 clamp(34px,5vw,56px)/1.03 'Space Grotesk';letter-spacing:-3px;margin:12px 0 18px}
+.section p.lead{color:#aab2bd;max-width:680px;line-height:1.7}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:35px}
+.step{background:var(--panel);border:1px solid #252d38;padding:23px;border-radius:18px;min-height:160px}
+.step b{color:var(--blue);font:700 28px 'Space Grotesk'}
+.step h3{margin:15px 0 7px}
+.step p{font-size:14px;color:#aab2bd;line-height:1.55;margin:0}
+footer{padding:28px 0 42px;border-top:1px solid #252d38;color:#87919e;font-size:12px;display:flex;justify-content:space-between;gap:15px}
+.overlay{display:none;position:fixed;inset:0;background:#090c10f5;z-index:10;overflow:auto;padding:20px}
+.overlay.show{display:block}
+.quiz{width:min(720px,100%);margin:20px auto 60px}
+.quiztop{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.close{border:1px solid #46515f;background:transparent;color:white;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+.progress{height:5px;background:#2a313b;border-radius:9px;overflow:hidden;margin-bottom:35px}
+.bar{height:100%;width:0;background:var(--blue);transition:.3s}
+.qcount{font-size:12px;color:#9aa4b1;letter-spacing:1.5px;text-transform:uppercase}
+.question{font:700 clamp(31px,5.5vw,49px)/1.08 'Space Grotesk';letter-spacing:-1.8px;margin:15px 0 28px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{padding:20px;border:1px solid #36404d;border-radius:16px;background:#191f27;color:white;text-align:left;font:600 15px/1.5 'DM Sans';cursor:pointer;min-height:90px;transition:.18s}
+.answer:hover{border-color:var(--blue);background:#172b37;transform:translateY(-2px)}
+.back{background:transparent;border:0;color:#aab2bd;margin-top:22px;cursor:pointer;padding:10px 0}
+.result{display:none;width:min(760px,100%);margin:20px auto 60px}
+.result.show{display:block}
+.resultcard{border-radius:25px;overflow:hidden;padding:30px;background:linear-gradient(135deg,#123b56,#087eb5 58%,#17243c);color:#fff;position:relative;min-height:470px;border:1px solid #ffffff24}
+.resultcard:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff30;border-radius:50%;right:-130px;bottom:-180px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06}
+.r-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#d7f4ff}
+.resultcard h2{font:700 clamp(39px,7vw,70px)/.94 'Space Grotesk';letter-spacing:-4px;margin:32px 0 12px;max-width:540px}
+.resultcard .tagline{font-size:18px;font-weight:700;max-width:450px}
+.r-description{max-width:480px;margin-top:16px;line-height:1.6;font-size:14px;color:#e2edf4;position:relative;z-index:1}
+.r-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+.pill{background:#0b1720;color:white;padding:10px 14px;border:1px solid #ffffff2b;border-radius:999px;font-size:11px;font-weight:700}
+.r-bottom{position:absolute;bottom:25px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:end;font-size:10px;font-weight:800;letter-spacing:1.4px;z-index:1;color:#d7f4ff}
+.r-car{font-size:105px;position:absolute;right:28px;bottom:74px;filter:drop-shadow(0 12px 8px #0005);z-index:1}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.secondary{background:#202630;color:white;border:1px solid #3b4654;border-radius:999px;padding:14px 20px;font-weight:700;cursor:pointer}
+.matchnote{background:#191d23;border:1px solid #2a313b;border-radius:16px;padding:19px;color:#aab2bd;line-height:1.6;font-size:13px}
+.matchnote strong{color:var(--blue)}
 @media(max-width:760px){
-  .hero{grid-template-columns:1fr;padding-top:25px;min-height:auto}
-  .hero h1{letter-spacing:-3px}
-  .art{height:390px}
-  .orb{width:290px;height:290px}
-  .art-card{width:260px;height:340px}
-  .car-shape{font-size:90px}
-  .edition{font-size:9px;letter-spacing:1px}
-  .result-car{position:relative;right:auto;bottom:auto;margin-top:15px}
+ .hero{grid-template-columns:1fr;padding-top:35px;min-height:auto}
+ .hero h1{letter-spacing:-4px}
+ .art{height:390px}
+ .orb{width:280px;height:280px}
+ .art-card{width:245px;height:320px}
+ .art-card h2{font-size:36px}
+ .car-shape{font-size:90px}
+ .s1{left:5px}
+ .s2{right:0}
+ .steps{grid-template-columns:1fr}
+ .answers{grid-template-columns:1fr}
+ .resultcard{min-height:520px;padding:24px}
+ .resultcard h2{letter-spacing:-2.5px}
+ .r-car{font-size:78px;right:15px;bottom:95px}
+ .r-bottom{left:24px;right:24px}
+ footer{flex-direction:column}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <div class="brand">SUZUKI <span>MATCH</span></div>
-  <div class="edition">Descubre tu ADN Suzuki</div>
+<header class="wrap top">
+  <div class="brand">SUZUKI<span> MATCH</span></div>
+  <div class="edition">Descubre tu estilo · 2026</div>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div>
-    <div class="eyebrow">Una experiencia para descubrirte</div>
-    <h1>Tu estilo tiene <em>ADN Suzuki.</em></h1>
-    <p>Hay muchas formas de ser. Algunas hablan de tu personalidad, otras de lo que disfrutas y de cómo ves el mundo. Responde estas preguntas y descubre qué Suzuki tiene más en común contigo.</p>
-    <button class="cta" onclick="startQuiz()">DESCUBRIR MI SUZUKI MATCH <span>→</span></button>
-    <div class="tiny">9 preguntas · 13 personalidades · Un match que habla de ti.</div>
-  </div>
-  <div class="art">
-    <div class="orb"></div>
-    <div class="sticker s1">TU PERSONALIDAD</div>
-    <div class="art-card">
-      <div class="tag">SUZUKI MATCH / 001</div>
-      <h2>¿Cuál es tu ADN?</h2>
-      <div class="sub">Descubre la personalidad Suzuki que va contigo.</div>
-      <div class="car-shape">🚙</div>
+<main id="home">
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow">Tu estilo tiene ADN Suzuki</div>
+      <h1>HAY ALGO<br>DE <em>SUZUKI</em><br>EN TI.</h1>
+      <p>Tu forma de ver la vida dice mucho de ti. Responde unas preguntas y descubre qué personalidad Suzuki va contigo.</p>
+      <button class="cta" onclick="startQuiz()">DESCUBRIR MI ADN ↗</button>
+      <div class="tiny">9 preguntas · 13 personalidades · 1 match muy tuyo</div>
     </div>
-    <div class="sticker s2">13 FORMAS DE SER</div>
-  </div>
-</section>
-
-<section class="section" id="quiz" style="display:none">
-  <div class="quiz-shell">
-    <div class="progress-top">
-      <span id="progress-label">PREGUNTA 1 DE 9</span>
-      <span id="progress-percent">11%</span>
-    </div>
-    <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
-    <div class="question-card">
-      <div class="question-number" id="question-number">PREGUNTA 01</div>
-      <h2 id="question-text"></h2>
-      <div class="answers" id="answers"></div>
-      <div class="quiz-actions">
-        <button class="secondary" id="back-button" onclick="previousQuestion()" disabled>← Anterior</button>
-        <button class="next" id="next-button" onclick="nextQuestion()" disabled>Siguiente →</button>
+    <div class="art">
+      <div class="orb"></div>
+      <div class="sticker s1">¿QUÉ SUZUKI VA CONTIGO?</div>
+      <div class="art-card">
+        <div class="tag">SUZUKI MATCH / PERSONALITY TEST</div>
+        <h2>TU ESTILO<br>TIENE ADN<br>SUZUKI.</h2>
+        <div class="sub">Hay algo interesante por descubrir en lo cotidiano.</div>
+        <div class="car-shape">🚙</div>
       </div>
+      <div class="sticker s2">100% A TU MANERA ✳</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section result" id="result">
-  <div class="eyebrow">Tu resultado está aquí</div>
-  <div class="result-card" id="result-card">
-    <div class="result-kicker">TU PERSONALIDAD SUZUKI ES</div>
-    <h2 id="result-name"></h2>
-    <div class="result-model" id="result-model"></div>
-    <div class="result-line" id="result-line"></div>
-    <p class="result-description" id="result-description"></p>
-    <div class="result-car" id="result-car"></div>
-  </div>
-  <div class="result-actions">
-    <button class="share" onclick="shareProfile()">Compartir mi resultado ↗</button>
-    <button class="download" onclick="downloadCard()">Descargar mi tarjeta ↓</button>
-    <button class="restart" onclick="restartQuiz()">Volver a empezar ↻</button>
-  </div>
-  <p class="note">Este resultado representa una afinidad de personalidad dentro de Suzuki Match. No es una evaluación psicológica ni una recomendación técnica de compra.</p>
-</section>
+  <section class="wrap section">
+    <div class="eyebrow">Así funciona</div>
+    <h2>Una forma distinta<br>de descubrir tu match.</h2>
+    <p class="lead">Responde unas preguntas sobre tus gustos, tu personalidad y tu manera de vivir. Al final descubrirás cuál de las 13 personalidades Suzuki se parece más a ti.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Responde</h3><p>Elige las respuestas que más se parezcan a ti. No hay respuestas buenas ni malas.</p></div>
+      <div class="step"><b>02</b><h3>Descubre tu match</h3><p>Conoce tu personalidad y el modelo Suzuki que mejor representa tu estilo.</p></div>
+      <div class="step"><b>03</b><h3>Compártelo</h3><p>Guarda tu resultado y compártelo. A ver qué personalidad Suzuki tienen tus amigos.</p></div>
+    </div>
+  </section>
 </main>
-<footer>SUZUKI MATCH · TU ESTILO TIENE ADN SUZUKI</footer>
+
+<footer class="wrap">
+  <div>SUZUKI MATCH · TU ESTILO TIENE ADN SUZUKI</div>
+  <div>Experiencia conceptual · Comunidad en desarrollo</div>
+</footer>
+
+<div class="overlay" id="quizOverlay">
+  <div class="quiz">
+    <div class="quiztop">
+      <div class="brand">SUZUKI<span> MATCH</span></div>
+      <button class="close" onclick="closeQuiz()" aria-label="Cerrar">×</button>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qcount" id="qcount"></div>
+    <h2 class="question" id="question"></h2>
+    <div class="answers" id="answers"></div>
+    <button class="back" id="back" onclick="prevQuestion()">← Volver</button>
+  </div>
+</div>
+
+<div class="overlay" id="resultOverlay">
+  <div class="result show">
+    <div class="quiztop">
+      <div class="brand">SUZUKI<span> MATCH</span></div>
+      <button class="close" onclick="closeResult()" aria-label="Cerrar">×</button>
+    </div>
+    <div class="resultcard" id="resultcard"></div>
+    <div class="result-actions">
+      <button class="cta" onclick="downloadCard()">DESCARGAR MI ADN ↓</button>
+      <button class="secondary" onclick="shareProfile()">COMPARTIR ↗</button>
+      <button class="secondary" onclick="restart()">VOLVER A JUGAR</button>
+    </div>
+    <div class="matchnote"><strong>Tu personalidad Suzuki ya tiene nombre.</strong><br>Esta versión muestra tu resultado en este dispositivo. La comunidad y las coincidencias entre perfiles se desarrollarán en una siguiente etapa.</div>
+  </div>
 </div>
 
 <script>
-const questions=[
- {q:"Te cancelan todos tus pendientes y tienes el día libre. ¿Qué haces?",a:[
-  ["Agarro mis cosas y me voy a descubrir algún lugar que no conozco.","Jimny 3P"],
-  ["Aprovecho para recorrer algún barrio, visitar una tienda interesante o probar un lugar nuevo.","Swift"],
-  ["Me dedico a algo que tenía pendiente y disfruto tener tiempo para mí.","Celerio"],
-  ["Busco a alguien para compartir el día. ¡Un día libre se disfruta mejor acompañado!","XL7"]
- ]},
- {q:"¿Qué hace que una experiencia nueva te emocione?",a:[
-  ["Que me permita aprender algo, probarlo y descubrir nuevas posibilidades.","e-VITARA"],
-  ["Que tenga algo sorprendente, tecnológico o visualmente impresionante.","Across"],
-  ["Que me permita conocer gente, descubrir ambientes y encontrar cosas interesantes.","Baleno"],
-  ["Que me lleve a un lugar inesperado y me saque de la rutina.","Jimny 5P"]
- ]},
- {q:"Cuando estás con tu grupo de amigos, normalmente eres quien…",a:[
-  ["Se asegura de que todos estén incluidos y la estén pasando bien.","XL7"],
-  ["Encuentra la manera más ingeniosa de resolver cualquier imprevisto.","S-Presso"],
-  ["Propone algo diferente cuando todos hacen siempre lo mismo.","Across"],
-  ["Se apunta a cualquier cosa y encuentra cómo disfrutarla.","Fronx"]
- ]},
- {q:"¿Qué pequeño detalle puede mejorar muchísimo tu día?",a:[
-  ["Encontrar un lugar bonito, descubrir algo nuevo o darme un gusto.","Dzire"],
-  ["Tener la libertad de cambiar de planes y dejarme sorprender.","Jimny 3P"],
-  ["Compartir una buena conversación o un momento con mi gente.","XL7"],
-  ["Resolver algo que tenía pendiente y sentir que aproveché bien el día.","Alto"]
- ]},
- {q:"Si pudieras elegir una experiencia para este fin de semana, ¿cuál sería?",a:[
-  ["Visitar un lugar con arquitectura, diseño y tecnología que me sorprenda.","Across"],
-  ["Probar una actividad que nunca hice y mezclarla con alguno de mis hobbies.","Fronx"],
-  ["Hacer una escapada espontánea sin tener todo organizado.","Jimny 5P"],
-  ["Ir a un concierto, una feria o algún lugar con buena música y ambiente.","Swift"]
- ]},
- {q:"¿Qué valoras más cuando eliges cómo hacer las cosas?",a:[
-  ["Que tenga sentido, sea ingenioso y me permita aprovechar bien mis recursos.","S-Presso"],
-  ["Que pueda compartirlo con las personas que quiero.","APV"],
-  ["Que me dé distintas posibilidades y no me limite a una sola forma de hacer las cosas.","Fronx"],
-  ["Que tenga buenos detalles, tecnología y una propuesta diferente.","Across"]
- ]},
- {q:"Cuando algo no sale como esperabas, ¿qué suele pasar?",a:[
-  ["Improviso y convierto el cambio en una oportunidad para vivir algo distinto.","Jimny 3P"],
-  ["Busco otra alternativa y sigo adelante sin perder el ritmo.","Swift"],
-  ["Analizo qué puedo hacer y encuentro una solución práctica.","Celerio"],
-  ["Busco involucrar a los demás y encontrar una solución entre todos.","APV"]
- ]},
- {q:"¿Qué frase se parece más a tu forma de ver la vida?",a:[
-  ["Siempre hay otra forma de hacer las cosas.","e-VITARA"],
-  ["Lo que viene siempre puede sorprenderme.","Across"],
-  ["Las mejores experiencias son las que compartimos.","APV"],
-  ["Siempre hay algo interesante por descubrir en lo cotidiano.","Baleno"]
- ]},
- {q:"¿Qué detalle hace que algo se gane tu preferencia?",a:[
-  ["Que sea sencillo, funcional y me facilite el día.","Alto"],
-  ["Que tenga un diseño cuidado y una elegancia natural.","Dzire"],
-  ["Que proponga una forma más consciente de hacer las cosas.","e-VITARA"],
-  ["Que combine tecnología, diseño y una presencia que destaque.","Across"]
- ]}
+const questions = [
+  {
+    q:"Te cancelan todos tus pendientes y tienes el día libre. ¿Qué haces?",
+    a:[
+      ["Me escapo a algún lugar fuera de la ciudad.","Explorador","Jimny 3P"],
+      ["Aprovecho para hacer algo que tenía ganas de probar.","Versátil","Fronx"],
+      ["Me quedo en casa y disfruto no tener nada pendiente.","Práctico","Alto"],
+      ["Organizo algo para pasar el día con mi gente.","Familiar","XL7"]
+    ]
+  },
+  {
+    q:"¿Qué suele despertar más tu curiosidad?",
+    a:[
+      ["Saber cómo funcionan las cosas.","Práctico","S-Presso"],
+      ["Descubrir nuevas ideas y tecnologías.","Innovador","Across"],
+      ["Conocer historias y personas diferentes.","Urbano","Baleno"],
+      ["Explorar lugares que no conozco.","Explorador","Jimny 5P"]
+    ]
+  },
+  {
+    q:"Cuando estás con tu grupo de amigos, normalmente eres quien…",
+    a:[
+      ["Se asegura de que todos estén incluidos.","Familiar","XL7"],
+      ["Encuentra soluciones cuando algo se complica.","Práctico","S-Presso"],
+      ["Propone ideas fuera de lo común.","Innovador","Across"],
+      ["Se apunta a cualquier ocurrencia.","Versátil","Fronx"]
+    ]
+  },
+  {
+    q:"¿Qué cosa disfrutas especialmente en tu tiempo libre?",
+    a:[
+      ["Disfrutar de mis gustos, sin tener que seguir ninguna rutina.","Urbano","Baleno"],
+      ["Organizar mis cosas y dejar todo en orden.","Práctico","Celerio"],
+      ["Aprender algo o dedicarme a algún proyecto personal.","Versátil","e-VITARA"],
+      ["Compartir tiempo con las personas que quiero.","Familiar","APV"]
+    ]
+  },
+  {
+    q:"Si tuvieras un fin de semana completamente libre, ¿qué elegirías?",
+    a:[
+      ["Conocer un lugar interesante, aunque quede lejos.","Explorador","Jimny 5P"],
+      ["Hacer algo que nunca he probado.","Versátil","e-VITARA"],
+      ["Descansar, comer rico y olvidarme del reloj.","Práctico","Alto"],
+      ["Ir a un concierto, una feria o reunirme con amigos.","Urbano","Swift"]
+    ]
+  },
+  {
+    q:"¿Qué suele influir más en tus decisiones?",
+    a:[
+      ["Tener todo bajo control y saber qué esperar.","Práctico","Celerio"],
+      ["Considerar cómo afecta a las personas que quiero.","Familiar","XL7"],
+      ["Tener varias alternativas antes de elegir.","Versátil","Fronx"],
+      ["Apostar por algo diferente a lo habitual.","Innovador","Across"]
+    ]
+  },
+  {
+    q:"Cuando un día no sale como esperabas, ¿cómo reaccionas?",
+    a:[
+      ["Improviso y veo qué sucede.","Explorador","Jimny 3P"],
+      ["Cambio de enfoque y continúo.","Urbano","Swift"],
+      ["Me frustro y prefiero tomarme un tiempo.","Práctico","Celerio"],
+      ["Busco apoyo en alguien cercano.","Familiar","APV"]
+    ]
+  },
+  {
+    q:"Si pudieras elegir un ambiente para pasar el día, ¿cuál sería?",
+    a:[
+      ["Una ciudad llena de movimiento.","Urbano","Dzire"],
+      ["Un paisaje rodeado de naturaleza.","Explorador","Jimny 3P"],
+      ["Un lugar cerca del mar.","Versátil","e-VITARA"],
+      ["Un espacio tranquilo y acogedor.","Práctico","Celerio"]
+    ]
+  },
+  {
+    q:"¿Qué te cuesta más dejar de lado cuando tienes que elegir?",
+    a:[
+      ["Mi independencia y libertad.","Urbano","Dzire"],
+      ["La tranquilidad y comodidad que tanto disfruto.","Práctico","Alto"],
+      ["El tiempo con las personas que quiero.","Familiar","APV"],
+      ["Mi curiosidad por probar algo diferente.","Innovador","Across"]
+    ]
+  }
 ];
 
-const profiles={
- "Jimny 3P":{
-  name:"Explorador Aventurero",model:"Jimny 3 puertas",car:"🚙",color:"#087eb5",
-  line:"Siempre hay algo nuevo por descubrir.",
-  description:"No necesita demasiadas razones para salir de la rutina. Le atraen los lugares inesperados, disfruta los desafíos y encuentra emoción en descubrir lo que hay más allá de lo conocido. Es independiente, espontáneo y siempre está dispuesto a vivir algo diferente."
- },
- "Jimny 5P":{
-  name:"Explorador Sociable",model:"Jimny 5 puertas",car:"🚙",color:"#087eb5",
-  line:"Las mejores experiencias también se comparten.",
-  description:"Disfruta descubrir lugares, conocer personas y sumar nuevas experiencias. Es de los que siempre encuentran una excusa para reunir a sus amigos y convertir cualquier salida en una buena historia. Es sociable, curioso y disfruta compartir lo que descubre."
- },
- "Swift":{
-  name:"Urbano Ágil",model:"Swift",car:"🚗",color:"#e53945",
-  line:"Siempre hay algo interesante por descubrir en lo cotidiano.",
-  description:"Le gusta mantenerse en movimiento y encontrar algo especial en cada día. Disfruta descubrir lugares, salir con amigos, probar cosas nuevas y darse pequeños gustos. Tiene energía, espontaneidad y ese encanto natural que hace que siempre tenga algo interesante entre manos."
- },
- "Baleno":{
-  name:"Urbano Creativo",model:"Baleno",car:"🚗",color:"#a04de0",
-  line:"Tu estilo también cuenta quién eres.",
-  description:"Encuentra inspiración en los detalles y disfruta expresar quién es a través de lo que hace. Le gusta la música, el diseño, descubrir nuevas tendencias y darle su propio toque a las cosas. Es auténtico, expresivo y disfruta crear experiencias que llevan su sello personal."
- },
- "Dzire":{
-  name:"Urbano Independiente",model:"Dzire",car:"🚘",color:"#d2a64c",
-  line:"Tu estilo habla por ti.",
-  description:"Tiene objetivos claros y disfruta construir su propio camino con determinación. Valora su tiempo, cuida los detalles y sabe desenvolverse con seguridad en distintos entornos. Es organizado, elegante y proyecta una imagen que habla de su personalidad sin necesidad de llamar la atención."
- },
- "Fronx":{
-  name:"Versátil Inquieto",model:"Fronx",car:"🚙",color:"#e27d34",
-  line:"Siempre hay algo interesante por descubrir.",
-  description:"Le gusta cambiar de escenario, descubrir cosas nuevas y mantener la curiosidad despierta. Disfruta combinar distintos intereses, improvisar y encontrar algo interesante incluso en los días más comunes. Es espontáneo, dinámico y difícil de encasillar."
- },
- "e-VITARA":{
-  name:"Versátil Evolutivo",model:"e-VITARA",car:"⚡",color:"#00a9a0",
-  line:"Una nueva forma de descubrir posibilidades.",
-  description:"Le entusiasma descubrir nuevas posibilidades y explorar formas diferentes de hacer las cosas. Tiene curiosidad por lo que viene, disfruta aprender y está abierto a cambiar sus hábitos cuando encuentra una mejor manera de vivir. Valora los pequeños gestos, disfruta rodearse de naturaleza y procura que sus decisiones también hagan bien a su entorno. Es curioso, consciente y visionario."
- },
- "S-Presso":{
-  name:"Práctico Estratégico",model:"S-Presso",car:"🚗",color:"#c65b47",
-  line:"Siempre encuentra una forma ingeniosa de hacerlo.",
-  description:"No necesita seguir tendencias para tener estilo propio. Le gusta encontrar alternativas, probar cosas diferentes y darle su toque personal a todo lo que hace. Tiene una personalidad auténtica, ingeniosa y un gusto especial por aquello que se sale de lo convencional."
- },
- "Celerio":{
-  name:"Práctico Inteligente",model:"Celerio",car:"🚗",color:"#477bb5",
-  line:"Las cosas bien hechas se notan.",
-  description:"Disfruta de las cosas bien hechas y encuentra belleza en los detalles. Le gusta mantener un estilo cuidado, elegir con criterio y encontrar el equilibrio entre comodidad y sencillez. Es práctico, elegante y tiene una forma muy natural de hacer que todo se vea bien."
- },
- "Alto":{
-  name:"Práctico Descomplicado",model:"Alto",car:"🚗",color:"#8c9b54",
-  line:"Disfruta lo simple, a su manera.",
-  description:"Disfruta encontrarle el lado bueno a cada día y sabe valorar las pequeñas cosas. Le gusta mantener las cosas simples, aprovechar su tiempo y dedicar energía a lo que realmente disfruta. Es espontáneo, optimista y tiene una actitud ligera ante la vida."
- },
- "XL7":{
-  name:"Familiar Compañero",model:"XL7",car:"🚙",color:"#368e85",
-  line:"Las mejores experiencias son las que compartimos.",
-  description:"Disfruta estar cerca de las personas que quiere y siempre encuentra la manera de acompañarlas. Le gusta compartir experiencias, estar presente en los pequeños momentos y hacer que todos se sientan incluidos. Es cercano, atento y de esas personas con las que siempre puedes contar."
- },
- "APV":{
-  name:"Familiar Multifacético",model:"APV",car:"🚐",color:"#6d79a8",
-  line:"Siempre encuentra la forma de hacer que las cosas sucedan.",
-  description:"Tiene facilidad para reunir personas, organizar encuentros y desenvolverse en situaciones muy distintas. Disfruta ser parte de diferentes experiencias y siempre encuentra una forma de aportar. Es sociable, colaborador y tiene una gran capacidad para hacer que las cosas sucedan."
- },
- "Across":{
-  name:"Innovador Vanguardista",model:"Across",car:"✨",color:"#7958a5",
-  line:"Movimiento hecho arte.",
-  description:"Disfruta rodearse de aquello que combina tecnología, diseño y sofisticación. Le atraen las propuestas innovadoras, los detalles bien pensados y las experiencias que despiertan sus sentidos. Tiene una personalidad segura, un estilo propio y una presencia que destaca naturalmente. Para él, cada detalle cuenta y hasta la forma de moverse puede convertirse en una expresión de arte."
- }
+const profiles = {
+  "Jimny 3P":{
+    archetype:"Explorador",personality:"Aventurero",name:"EXPLORADOR AVENTURERO",
+    line:"Siempre hay algo nuevo por descubrir.",
+    model:"SUZUKI JIMNY 3 PUERTAS",car:"🚙",color:"#155d83",
+    desc:"No necesita demasiadas razones para salir de la rutina. Le atraen los lugares inesperados, disfruta los desafíos y encuentra emoción en descubrir lo que hay más allá de lo conocido. Es independiente, espontáneo y siempre está dispuesto a vivir algo diferente."
+  },
+  "Jimny 5P":{
+    archetype:"Explorador",personality:"Sociable",name:"EXPLORADOR SOCIABLE",
+    line:"Las mejores historias también se comparten.",
+    model:"SUZUKI JIMNY 5 PUERTAS",car:"🚙",color:"#236b8c",
+    desc:"Disfruta descubrir lugares, conocer personas y sumar nuevas experiencias. Es de los que siempre encuentran una excusa para reunir a sus amigos y convertir cualquier salida en una buena historia. Es sociable, curioso y disfruta compartir lo que descubre."
+  },
+  "Swift":{
+    archetype:"Urbano",personality:"Ágil",name:"URBANO ÁGIL",
+    line:"Siempre hay algo interesante en cada día.",
+    model:"SUZUKI SWIFT",car:"🚗",color:"#a52d56",
+    desc:"Le gusta mantenerse en movimiento y encontrar algo especial en cada día. Disfruta descubrir lugares, salir con amigos, probar cosas nuevas y darse pequeños gustos. Tiene energía, espontaneidad y ese encanto natural que hace que siempre tenga algo interesante entre manos."
+  },
+  "Baleno":{
+    archetype:"Urbano",personality:"Creativo",name:"URBANO CREATIVO",
+    line:"Todo tiene más estilo con tu toque personal.",
+    model:"SUZUKI BALENO",car:"🚗",color:"#4a4a9b",
+    desc:"Encuentra inspiración en los detalles y disfruta expresar quién es a través de lo que hace. Le gusta la música, el diseño, descubrir nuevas tendencias y darle su propio toque a las cosas. Es auténtico, expresivo y disfruta crear experiencias que llevan su sello personal."
+  },
+  "Dzire":{
+    archetype:"Urbano",personality:"Independiente",name:"URBANO INDEPENDIENTE",
+    line:"Tu estilo habla antes que tú.",
+    model:"SUZUKI DZIRE",car:"🚘",color:"#536477",
+    desc:"Tiene objetivos claros y disfruta construir su propio camino con determinación. Valora su tiempo, cuida los detalles y sabe desenvolverse con seguridad en distintos entornos. Es organizado, elegante y proyecta una imagen que habla de su personalidad sin necesidad de llamar la atención."
+  },
+  "Fronx":{
+    archetype:"Versátil",personality:"Inquieto",name:"VERSÁTIL INQUIETO",
+    line:"La curiosidad siempre te lleva a algo nuevo.",
+    model:"SUZUKI FRONX",car:"🚙",color:"#9a542b",
+    desc:"Le gusta cambiar de escenario, descubrir cosas nuevas y mantener la curiosidad despierta. Disfruta combinar distintos intereses, improvisar y encontrar algo interesante incluso en los días más comunes. Es espontáneo, dinámico y difícil de encasillar."
+  },
+  "e-VITARA":{
+    archetype:"Versátil",personality:"Evolutivo",name:"VERSÁTIL EVOLUTIVO",
+    line:"Siempre hay otra forma de hacer las cosas.",
+    model:"SUZUKI e-VITARA",car:"⚡",color:"#236b70",
+    desc:"Le entusiasma descubrir nuevas posibilidades y explorar formas diferentes de hacer las cosas. Tiene curiosidad por lo que viene, disfruta aprender y está abierto a cambiar sus hábitos cuando encuentra una mejor manera de vivir. Valora los pequeños gestos, disfruta rodearse de naturaleza y procura que sus decisiones también hagan bien a su entorno. Es curioso, consciente y visionario."
+  },
+  "S-Presso":{
+    archetype:"Práctico",personality:"Estratégico",name:"PRÁCTICO ESTRATÉGICO",
+    line:"Tu estilo no necesita seguir las reglas.",
+    model:"SUZUKI S-PRESSO",car:"🚙",color:"#8a5b24",
+    desc:"No necesita seguir tendencias para tener estilo propio. Le gusta encontrar alternativas, probar cosas diferentes y darle su toque personal a todo lo que hace. Tiene una personalidad auténtica, ingeniosa y un gusto especial por aquello que se sale de lo convencional."
+  },
+  "Celerio":{
+    archetype:"Práctico",personality:"Inteligente",name:"PRÁCTICO INTELIGENTE",
+    line:"La sencillez también puede tener mucho estilo.",
+    model:"SUZUKI CELERIO",car:"🚗",color:"#456d87",
+    desc:"Disfruta de las cosas bien hechas y encuentra belleza en los detalles. Le gusta mantener un estilo cuidado, elegir con criterio y encontrar el equilibrio entre comodidad y sencillez. Es práctico, elegante y tiene una forma muy natural de hacer que todo se vea bien."
+  },
+  "Alto":{
+    archetype:"Práctico",personality:"Descomplicado",name:"PRÁCTICO DESCOMPLICADO",
+    line:"Lo bueno también está en las cosas simples.",
+    model:"SUZUKI ALTO",car:"🚗",color:"#69733b",
+    desc:"Disfruta encontrarle el lado bueno a cada día y sabe valorar las pequeñas cosas. Le gusta mantener las cosas simples, aprovechar su tiempo y dedicar energía a lo que realmente disfruta. Es espontáneo, optimista y tiene una actitud ligera ante la vida."
+  },
+  "XL7":{
+    archetype:"Familiar",personality:"Compañero",name:"FAMILIAR COMPAÑERO",
+    line:"Siempre encuentras la manera de estar presente.",
+    model:"SUZUKI XL7",car:"🚙",color:"#246b62",
+    desc:"Disfruta estar cerca de las personas que quiere y siempre encuentra la manera de acompañarlas. Le gusta compartir experiencias, estar presente en los pequeños momentos y hacer que todos se sientan incluidos. Es cercano, atento y de esas personas con las que siempre puedes contar."
+  },
+  "APV":{
+    archetype:"Familiar",personality:"Multifacético",name:"FAMILIAR MULTIFACÉTICO",
+    line:"Siempre hay una forma de sumar.",
+    model:"SUZUKI APV",car:"🚐",color:"#62518a",
+    desc:"Tiene facilidad para reunir personas, organizar encuentros y desenvolverse en situaciones muy distintas. Disfruta ser parte de diferentes experiencias y siempre encuentra una forma de aportar. Es sociable, colaborador y tiene una gran capacidad para hacer que las cosas sucedan."
+  },
+  "Across":{
+    archetype:"Innovador",personality:"Vanguardista",name:"INNOVADOR VANGUARDISTA",
+    line:"Movimiento hecho arte.",
+    model:"SUZUKI ACROSS",car:"🚘",color:"#354b76",
+    desc:"Disfruta rodearse de aquello que combina tecnología, diseño y sofisticación. Le atraen las propuestas innovadoras, los detalles bien pensados y las experiencias que despiertan sus sentidos. Tiene una personalidad segura, un estilo propio y una presencia que destaca naturalmente. Para él, cada detalle cuenta y hasta la forma de moverse puede convertirse en una expresión de arte."
+  }
 };
 
-let current=0;
-let answers=Array(questions.length).fill(null);
-window.lastProfile=null;
+let current = 0;
+let answers = [];
 
 function startQuiz(){
- document.getElementById('home').style.display='none';
- document.getElementById('quiz').style.display='block';
- document.getElementById('result').style.display='none';
- current=0;
- renderQuestion();
- document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+  current = 0;
+  answers = [];
+  document.getElementById('quizOverlay').classList.add('show');
+  renderQuestion();
+}
+
+function closeQuiz(){
+  document.getElementById('quizOverlay').classList.remove('show');
 }
 
 function renderQuestion(){
- const q=questions[current];
- document.getElementById('question-number').textContent=`PREGUNTA ${String(current+1).padStart(2,'0')}`;
- document.getElementById('question-text').textContent=q.q;
- document.getElementById('progress-label').textContent=`PREGUNTA ${current+1} DE ${questions.length}`;
- const pct=Math.round(((current+1)/questions.length)*100);
- document.getElementById('progress-percent').textContent=pct+'%';
- document.getElementById('progress-fill').style.width=pct+'%';
- const box=document.getElementById('answers');
- box.innerHTML='';
- q.a.forEach((option,i)=>{
-  const btn=document.createElement('button');
-  btn.className='answer'+(answers[current]===i?' selected':'');
-  btn.textContent=String.fromCharCode(65+i)+'. '+option[0];
-  btn.onclick=()=>selectAnswer(i);
-  box.appendChild(btn);
- });
- document.getElementById('back-button').disabled=current===0;
- document.getElementById('next-button').disabled=answers[current]===null;
- document.getElementById('next-button').textContent=current===questions.length-1?'Ver mi resultado →':'Siguiente →';
+  const q = questions[current];
+  document.getElementById('qcount').textContent = `PREGUNTA ${current+1} DE ${questions.length}`;
+  document.getElementById('bar').style.width = (current/questions.length*100)+'%';
+  document.getElementById('question').textContent = q.q;
+  document.getElementById('back').style.visibility = current===0 ? 'hidden' : 'visible';
+
+  const box = document.getElementById('answers');
+  box.innerHTML = '';
+
+  q.a.forEach(([label, archetype, model])=>{
+    const b = document.createElement('button');
+    b.className = 'answer';
+    b.textContent = label;
+    b.onclick = ()=>choose(archetype, model);
+    box.appendChild(b);
+  });
 }
 
-function selectAnswer(i){
- answers[current]=i;
- renderQuestion();
+function choose(archetype, model){
+  answers[current] = {archetype, model};
+
+  if(current < questions.length-1){
+    current++;
+    renderQuestion();
+  }else{
+    showResult();
+  }
 }
 
-function nextQuestion(){
- if(answers[current]===null)return;
- if(current<questions.length-1){
-  current++;
-  renderQuestion();
- }else{
-  showResult();
- }
-}
-
-function previousQuestion(){
- if(current>0){
-  current--;
-  renderQuestion();
- }
+function prevQuestion(){
+  if(current>0){
+    current--;
+    renderQuestion();
+  }
 }
 
 function showResult(){
- const model=calculateResult();
- const p=profiles[model];
- window.lastProfile=p;
- document.getElementById('quiz').style.display='none';
- document.getElementById('result').style.display='block';
- document.getElementById('result-name').textContent=p.name;
- document.getElementById('result-model').textContent=p.model;
- document.getElementById('result-line').textContent=p.line;
- document.getElementById('result-description').textContent=p.description;
- document.getElementById('result-car').textContent=p.car;
- document.getElementById('result-card').style.background=`linear-gradient(145deg,${p.color},#151d29 75%)`;
- document.getElementById('result').scrollIntoView({behavior:'smooth'});
+  const archetypeTotals = {};
+  const archetypeScores = {};
+  const modelTotals = {};
+  const modelScores = {};
+  const latestArchetype = {};
+  const latestModel = {};
+
+  // Cuenta cuántas oportunidades tiene cada arquetipo y modelo.
+  questions.forEach(q=>{
+    q.a.forEach(([, archetype, model])=>{
+      archetypeTotals[archetype] = (archetypeTotals[archetype]||0)+1;
+      modelTotals[model] = (modelTotals[model]||0)+1;
+    });
+  });
+
+  // Cuenta las respuestas elegidas por la persona.
+  answers.forEach((answer, index)=>{
+    archetypeScores[answer.archetype] = (archetypeScores[answer.archetype]||0)+1;
+    modelScores[answer.model] = (modelScores[answer.model]||0)+1;
+    latestArchetype[answer.archetype] = index;
+    latestModel[answer.model] = index;
+  });
+
+  // Primera etapa: identifica el arquetipo con mayor proporción de respuestas.
+  const archetypes = Object.keys(archetypeTotals);
+  const winningArchetype = archetypes.sort((a,b)=>{
+    const scoreA = (archetypeScores[a]||0)/archetypeTotals[a];
+    const scoreB = (archetypeScores[b]||0)/archetypeTotals[b];
+
+    if(scoreB!==scoreA) return scoreB-scoreA;
+
+    // En caso de empate, prioriza la respuesta más reciente de ese arquetipo.
+    return (latestArchetype[b]??-1)-(latestArchetype[a]??-1);
+  })[0];
+
+  // Segunda etapa: compara únicamente los modelos del arquetipo ganador.
+  const candidateModels = Object.keys(modelTotals)
+    .filter(model=>profiles[model].archetype===winningArchetype);
+
+  const winningModel = candidateModels.sort((a,b)=>{
+    const scoreA = (modelScores[a]||0)/modelTotals[a];
+    const scoreB = (modelScores[b]||0)/modelTotals[b];
+
+    if(scoreB!==scoreA) return scoreB-scoreA;
+
+    // En caso de empate, prioriza la respuesta más reciente de ese modelo.
+    return (latestModel[b]??-1)-(latestModel[a]??-1);
+  })[0];
+
+  const p = profiles[winningModel];
+
+  document.getElementById('quizOverlay').classList.remove('show');
+
+  const card = document.getElementById('resultcard');
+  card.style.background = `linear-gradient(135deg,${p.color},#123f5b 72%,#111b2a)`;
+  card.innerHTML = `
+    <div class="r-label">SUZUKI MATCH · TU ESTILO TIENE ADN SUZUKI</div>
+    <h2>${p.name}</h2>
+    <div class="tagline">${p.line}</div>
+    <div class="r-description">${p.desc}</div>
+    <div class="r-meta">
+      <span class="pill">${p.model}</span>
+      <span class="pill">TU PERSONALIDAD: ${p.personality.toUpperCase()}</span>
+    </div>
+    <div class="r-car">${p.car}</div>
+    <div class="r-bottom"><span>TU ESTILO TIENE ADN SUZUKI.</span><span>SUZUKI MATCH ↗</span></div>`;
+
+  document.getElementById('resultOverlay').classList.add('show');
+  window.lastProfile = p;
+  window.lastModel = winningModel;
+  document.getElementById('bar').style.width = '100%';
 }
 
-function calculateResult(){
- const archetypes={
-  "Explorador":["Jimny 3P","Jimny 5P"],
-  "Urbano":["Swift","Baleno","Dzire"],
-  "Versátil":["Fronx","e-VITARA"],
-  "Práctico":["S-Presso","Celerio","Alto"],
-  "Familiar":["XL7","APV"],
-  "Innovador":["Across"]
- };
- const totals={};
- const counts={};
- const lastSeen={};
- let sequence=0;
-
- Object.keys(archetypes).forEach(a=>{
-  totals[a]=0;
-  counts[a]=0;
- });
- questions.forEach(q=>{
-  q.a.forEach(option=>{
-   const model=option[1];
-   const archetype=Object.keys(archetypes).find(a=>archetypes[a].includes(model));
-   totals[archetype]++;
-  });
- });
- answers.forEach((answer,i)=>{
-  if(answer===null)return;
-  const model=questions[i].a[answer][1];
-  const archetype=Object.keys(archetypes).find(a=>archetypes[a].includes(model));
-  counts[archetype]++;
-  lastSeen[archetype]=sequence++;
- });
- const ranked=Object.keys(archetypes).map(a=>({
-  name:a,
-  score:counts[a]*(6/totals[a]),
-  raw:counts[a],
-  last:lastSeen[a]??-1
- })).sort((a,b)=>b.score-a.score||b.raw-a.raw||b.last-a.last);
- const winner=ranked[0].name;
-
- const modelCounts={};
- const modelTotals={};
- const modelLast={};
- archetypes[winner].forEach(m=>{
-  modelCounts[m]=0;
-  modelTotals[m]=0;
- });
- questions.forEach(q=>{
-  q.a.forEach(option=>{
-   if(archetypes[winner].includes(option[1]))modelTotals[option[1]]++;
-  });
- });
- answers.forEach((answer,i)=>{
-  if(answer===null)return;
-  const model=questions[i].a[answer][1];
-  if(archetypes[winner].includes(model)){
-   modelCounts[model]++;
-   modelLast[model]=i;
-  }
- });
- return archetypes[winner].slice().sort((a,b)=>{
-  const scoreA=modelCounts[a]/modelTotals[a];
-  const scoreB=modelCounts[b]/modelTotals[b];
-  return scoreB-scoreA||modelCounts[b]-modelCounts[a]||(modelLast[b]??-1)-(modelLast[a]??-1);
- })[0];
+function closeResult(){
+  document.getElementById('resultOverlay').classList.remove('show');
 }
 
-function restartQuiz(){
- answers=Array(questions.length).fill(null);
- current=0;
- window.lastProfile=null;
- document.getElementById('result').style.display='none';
- document.getElementById('home').style.display='grid';
- document.getElementById('home').scrollIntoView({behavior:'smooth'});
+function restart(){
+  closeResult();
+  startQuiz();
 }
 
 function shareProfile(){
- const p=window.lastProfile;
- if(!p)return;
- const msg=`Mi personalidad Suzuki es ${p.name}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
- if(navigator.share){
-  navigator.share({title:'Mi Suzuki Match',text:msg}).catch(()=>{});
- }else if(navigator.clipboard){
-  navigator.clipboard.writeText(msg).then(()=>alert('¡Texto copiado! Ya puedes compartirlo.')).catch(()=>alert(msg));
- }else{
-  alert(msg);
- }
+  const p = window.lastProfile;
+  if(!p) return;
+
+  const msg = `Mi personalidad Suzuki es ${p.name}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
+
+  if(navigator.share){
+    navigator.share({title:'Mi Suzuki Match',text:msg}).catch(()=>{});
+  }else if(navigator.clipboard){
+    navigator.clipboard.writeText(msg)
+      .then(()=>alert('¡Texto copiado! Ya puedes compartirlo.'))
+      .catch(()=>alert(msg));
+  }else{
+    alert(msg);
+  }
 }
 
 function downloadCard(){
- const p=window.lastProfile;
- if(!p)return;
- const c=document.createElement('canvas');
- c.width=1080;
- c.height=1350;
- const x=c.getContext('2d');
- const g=x.createLinearGradient(0,0,1080,1350);
- g.addColorStop(0,p.color);
- g.addColorStop(1,'#111b2a');
- x.fillStyle=g;
- x.fillRect(0,0,1080,1350);
- x.fillStyle='#ffffff';
- x.font='bold 30px Arial';
- x.fillText('SUZUKI MATCH · TU ESTILO TIENE ADN SUZUKI',70,95);
- x.font='bold 82px Arial';
- const words=p.name.split(' ');
- words.forEach((w,i)=>x.fillText(w,70,300+i*95));
- x.font='bold 38px Arial';
- x.fillText(p.line,70,650,{maxWidth:900});
- x.font='190px Arial';
- x.fillText(p.car,700,1010);
- x.font='bold 34px Arial';
- x.fillText(p.model,70,1110);
- x.font='bold 27px Arial';
- x.fillText('TU ESTILO TIENE ADN SUZUKI  ·  #SUZUKIMATCH',70,1260);
- const a=document.createElement('a');
- a.download='mi-suzuki-match.png';
- a.href=c.toDataURL('image/png');
- a.click();
+  const p = window.lastProfile;
+  if(!p) return;
+
+  const c = document.createElement('canvas');
+  c.width = 1080;
+  c.height = 1350;
+
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,p.color);
+  g.addColorStop(1,'#111b2a');
+
+  x.fillStyle = g;
+  x.fillRect(0,0,1080,1350);
+
+  x.fillStyle='#ffffff';
+  x.font='bold 30px Arial';
+  x.fillText('SUZUKI MATCH · TU ESTILO TIENE ADN SUZUKI',70,95);
+
+  x.font='bold 82px Arial';
+  const words=p.name.split(' ');
+  words.forEach((w,i)=>x.fillText(w,70,300+i*95));
+
+  x.font='bold 38px Arial';
+  x.fillText(p.line,70,650,{maxWidth:900});
+
+  x.font='190px Arial';
+  x.fillText(p.car,700,1010);
+
+  x.font='bold 34px Arial';
+  x.fillText(p.model,70,1110);
+
+  x.font='bold 27px Arial';
+  x.fillText('TU ESTILO TIENE ADN SUZUKI  ·  #SUZUKIMATCH',70,1260);
+
+  const a=document.createElement('a');
+  a.download='mi-suzuki-match.png';
+  a.href=c.toDataURL('image/png');
+  a.click();
 }
 </script>
 </body>
