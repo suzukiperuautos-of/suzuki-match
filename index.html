@@ -1,279 +1,329 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Suzuki Match — Tu vida tiene ADN Suzuki</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F3EF">
+<title>Suzuki Match</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root{
-  --blue:#0098D9;
-  --blue-dark:#007DB8;
-  --navy:#001151;
-  --red:#DE0039;
+  --red:#E60012;
+  --red-dark:#B90012;
+  --navy:#071B36;
+  --blue:#005A9C;
+  --cream:#F5F3EF;
   --white:#FFFFFF;
-  --ink:#101A32;
-  --muted:#63718A;
-  --line:#DCE5EF;
-  --pale:#EFF8FC;
+  --ink:#101827;
+  --muted:#667085;
+  --line:#DEDCD7;
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--white);
+  background:var(--cream);
   color:var(--ink);
   font-family:'DM Sans',sans-serif;
   overflow-x:hidden;
 }
-button{font-family:inherit}
+button{font-family:inherit;cursor:pointer}
 .wrap{width:min(1120px,92%);margin:auto}
 
-/* FONDO GRÁFICO */
+/* GRÁFICA DE FONDO */
 body:before{
   content:"";
   position:fixed;
   inset:0;
-  pointer-events:none;
   z-index:-1;
-  opacity:.28;
-  background-image:
-    repeating-linear-gradient(135deg,transparent 0 34px,#DCECF4 35px,#DCECF4 36px,transparent 37px 70px),
-    radial-gradient(circle at 80% 15%,#DDF4FC 0,transparent 28%);
-  mask-image:linear-gradient(to bottom,#000 0%,transparent 75%);
+  pointer-events:none;
+  opacity:.22;
+  background:
+    radial-gradient(circle at 88% 13%, transparent 0 95px, var(--red) 96px 98px, transparent 99px 125px, var(--red) 126px 128px, transparent 129px),
+    radial-gradient(circle at 8% 65%, var(--navy) 1.2px, transparent 1.8px);
+  background-size:auto,13px 13px;
+  mask-image:linear-gradient(to bottom,#000,transparent 85%);
+}
+.pattern-lines{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.pattern-lines:before{
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  border:2px solid #E6001228;
+  border-radius:50%;
+  right:-270px;
+  top:30px;
+  box-shadow:
+    0 0 0 28px #E6001210,
+    0 0 0 58px #E6001210,
+    0 0 0 88px #E600120A;
+}
+.pattern-lines:after{
+  content:"";
+  position:absolute;
+  width:450px;
+  height:450px;
+  left:-260px;
+  bottom:-200px;
+  border:2px solid #071B3620;
+  border-radius:50%;
+  box-shadow:0 0 0 30px #071B3608,0 0 0 60px #071B3608;
 }
 
 /* HEADER */
-.top{
+header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:25px 0;
+  padding:24px 0;
   position:relative;
   z-index:2;
 }
 .brand{
-  font:700 21px 'Space Grotesk';
+  font:700 22px 'Space Grotesk';
   letter-spacing:-1px;
   color:var(--navy);
 }
-.brand span{color:var(--blue)}
+.brand span{color:var(--red)}
 .edition{
-  font-size:11px;
+  font-size:10px;
   letter-spacing:2px;
-  color:var(--muted);
   text-transform:uppercase;
-  font-weight:700;
+  color:var(--muted);
+  font-weight:800;
 }
 
 /* HOME */
 .hero{
-  min-height:650px;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;
-  gap:28px;
-  padding:35px 0 65px;
   position:relative;
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  align-items:center;
+  gap:30px;
+  min-height:650px;
+  padding:45px 0 75px;
 }
+.hero-copy,.art{position:relative;z-index:1}
 .eyebrow{
-  color:var(--blue-dark);
-  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--red);
+  font-size:11px;
   font-weight:800;
-  letter-spacing:2.5px;
+  letter-spacing:2.3px;
   text-transform:uppercase;
 }
+.eyebrow:before{
+  content:"";
+  width:26px;
+  height:3px;
+  background:var(--red);
+}
 .hero h1{
-  font:700 clamp(54px,7.5vw,96px)/.91 'Space Grotesk';
+  font:700 clamp(56px,7.8vw,98px)/.88 'Space Grotesk';
   letter-spacing:-6px;
   color:var(--navy);
-  margin:22px 0;
+  margin:24px 0;
 }
-.hero h1 em{
-  font-style:normal;
-  color:var(--blue);
-}
-.hero .intro{
-  font-size:17px;
-  line-height:1.65;
-  color:#52617A;
-  max-width:490px;
+.hero h1 .red{color:var(--red)}
+.hero-copy p{
+  max-width:465px;
+  font-size:16px;
+  line-height:1.7;
+  color:#4D5868;
   margin:0;
 }
-.hero .intro strong{
+.hero-copy p strong{
   display:block;
   color:var(--navy);
   font:700 18px 'Space Grotesk';
-  margin-bottom:7px;
+  margin-bottom:8px;
 }
 .cta{
   border:0;
-  background:var(--blue);
+  border-radius:5px;
+  padding:17px 25px;
+  background:var(--red);
   color:white;
-  border-radius:999px;
-  padding:16px 25px;
+  font-size:13px;
   font-weight:800;
-  font-size:14px;
-  letter-spacing:.3px;
-  cursor:pointer;
-  margin-top:24px;
+  letter-spacing:.8px;
+  margin-top:26px;
+  box-shadow:5px 5px 0 var(--navy);
   transition:.2s;
 }
 .cta:hover{
-  transform:translateY(-3px);
-  background:var(--blue-dark);
-  box-shadow:0 12px 30px #0098D933;
+  background:var(--red-dark);
+  transform:translate(-2px,-2px);
+  box-shadow:8px 8px 0 var(--navy);
 }
 .tiny{
-  font-size:12px;
-  color:#718098;
-  margin-top:16px;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:18px;
 }
 
-/* TARJETA VISUAL DEL HOME */
+/* TARJETA DEL AUTO */
 .art{
-  height:470px;
-  position:relative;
+  height:485px;
   display:flex;
-  align-items:center;
   justify-content:center;
+  align-items:center;
 }
-.orb{
+.art-circle{
   position:absolute;
-  width:350px;
-  height:350px;
+  width:365px;
+  height:365px;
   border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#8FE2FF,#0098D9 58%,#001151);
-  opacity:.95;
+  background:var(--red);
+  box-shadow:18px 18px 0 var(--navy);
 }
+.art-circle:before,.art-circle:after{
+  content:"";
+  position:absolute;
+  inset:-24px;
+  border:2px solid var(--red);
+  border-radius:50%;
+}
+.art-circle:after{inset:-48px;border-color:#071B3630}
 .art-card{
   position:relative;
   width:310px;
-  height:400px;
-  border-radius:25px;
+  height:405px;
+  border-radius:4px;
   background:var(--navy);
-  padding:27px;
-  transform:rotate(5deg);
-  box-shadow:0 30px 65px #00115135;
-  overflow:hidden;
   color:white;
+  padding:28px;
+  transform:rotate(4deg);
+  box-shadow:0 22px 45px #071B3630;
+  overflow:hidden;
 }
-.art-card:after{
+.art-card:before{
   content:"";
   position:absolute;
-  width:270px;
-  height:270px;
-  border:1px solid #FFFFFF55;
-  border-radius:50%;
-  right:-120px;
-  bottom:-100px;
-  box-shadow:0 0 0 25px #FFFFFF10,0 0 0 50px #FFFFFF08;
+  inset:0;
+  opacity:.15;
+  background:repeating-linear-gradient(135deg,transparent 0 17px,#fff 18px 19px,transparent 20px 38px);
 }
-.art-card .tag{
+.art-card .card-content{position:relative;z-index:1}
+.card-tag{
+  color:#FF6671;
   font-size:10px;
-  letter-spacing:2px;
   font-weight:800;
-  color:#8BDFFF;
+  letter-spacing:2px;
 }
 .art-card h2{
-  font:700 39px/.98 'Space Grotesk';
+  font:700 39px/.97 'Space Grotesk';
   letter-spacing:-2px;
-  margin:38px 0 14px;
+  margin:43px 0 14px;
+  max-width:245px;
 }
-.art-card h2 em{
-  color:#54C8F4;
-  font-style:normal;
-}
-.art-card .sub{
+.art-card p{
   font-size:13px;
-  color:#D6E8F5;
-  max-width:205px;
   line-height:1.5;
+  color:#E3E8EF;
+  max-width:215px;
 }
-.car-shape{
-  font-size:110px;
+.hero-car{
   position:absolute;
-  bottom:22px;
-  left:25px;
-  filter:drop-shadow(0 12px 8px #0007);
+  bottom:14px;
+  right:13px;
+  font-size:112px;
+  line-height:1;
+  filter:drop-shadow(0 13px 5px #0008);
+  transform:scaleX(-1);
 }
 .sticker{
   position:absolute;
-  background:white;
-  color:var(--navy);
-  padding:12px 16px;
-  border-radius:10px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.5px;
-  box-shadow:0 12px 30px #00115120;
   z-index:2;
+  padding:12px 15px;
+  background:var(--cream);
+  color:var(--navy);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  box-shadow:5px 5px 0 var(--navy);
 }
-.s1{top:45px;left:0;transform:rotate(-8deg)}
-.s2{
-  bottom:45px;
+.sticker.one{top:40px;left:0;transform:rotate(-7deg)}
+.sticker.two{
+  bottom:42px;
   right:0;
-  background:var(--red);
   color:white;
-  transform:rotate(7deg);
+  background:var(--red);
+  box-shadow:5px 5px 0 var(--navy);
+  transform:rotate(5deg);
 }
 
-/* SECCIÓN EXPLICATIVA */
-.section{padding:65px 0}
-.section h2{
-  font:700 clamp(34px,5vw,56px)/1.03 'Space Grotesk';
-  letter-spacing:-3px;
-  margin:12px 0 18px;
-  color:var(--navy);
+/* EXPLICACIÓN */
+.section{
+  position:relative;
+  z-index:1;
+  padding:75px 0;
 }
-.section p.lead{
+.section .eyebrow{margin-bottom:15px}
+.section h2{
+  font:700 clamp(36px,5vw,58px)/1 'Space Grotesk';
+  letter-spacing:-3px;
+  color:var(--navy);
+  margin:0 0 18px;
+}
+.lead{
+  max-width:670px;
   color:var(--muted);
-  max-width:680px;
   line-height:1.7;
 }
 .steps{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  margin-top:35px;
+  gap:15px;
+  margin-top:34px;
 }
 .step{
-  background:white;
+  padding:25px;
+  min-height:170px;
+  background:var(--white);
   border:1px solid var(--line);
-  padding:24px;
-  border-radius:18px;
-  min-height:160px;
-  box-shadow:0 8px 25px #00115108;
+  border-top:5px solid var(--red);
+  box-shadow:5px 5px 0 #071B3610;
 }
 .step b{
-  color:var(--blue);
-  font:700 28px 'Space Grotesk';
+  color:var(--red);
+  font:700 30px 'Space Grotesk';
 }
 .step h3{
-  margin:15px 0 7px;
+  margin:15px 0 8px;
   color:var(--navy);
 }
 .step p{
-  font-size:14px;
-  color:var(--muted);
-  line-height:1.55;
   margin:0;
+  font-size:13px;
+  line-height:1.6;
+  color:var(--muted);
 }
 
 /* FOOTER */
 footer{
-  padding:28px 0 42px;
+  position:relative;
+  z-index:1;
   border-top:1px solid var(--line);
-  color:#718098;
-  font-size:12px;
+  padding:27px 0 38px;
   display:flex;
   justify-content:space-between;
   gap:15px;
+  font-size:11px;
+  color:var(--muted);
 }
 footer strong{color:var(--navy)}
 
@@ -282,10 +332,10 @@ footer strong{color:var(--navy)}
   display:none;
   position:fixed;
   inset:0;
-  background:#FFFFFFF7;
   z-index:10;
   overflow:auto;
   padding:20px;
+  background:#F5F3EFF7;
 }
 .overlay.show{display:block}
 .quiz{
@@ -296,43 +346,40 @@ footer strong{color:var(--navy)}
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:24px;
+  margin-bottom:25px;
 }
 .close{
-  border:1px solid var(--line);
-  background:white;
-  color:var(--navy);
+  width:42px;
+  height:42px;
   border-radius:50%;
-  width:40px;
-  height:40px;
-  font-size:20px;
-  cursor:pointer;
+  background:white;
+  border:1px solid var(--line);
+  color:var(--navy);
+  font-size:22px;
 }
 .progress{
-  height:5px;
-  background:#E5EDF3;
-  border-radius:9px;
-  overflow:hidden;
+  height:7px;
+  background:#DEDCD7;
   margin-bottom:35px;
+  overflow:hidden;
 }
 .bar{
   height:100%;
   width:0;
-  background:var(--blue);
+  background:var(--red);
   transition:.3s;
 }
 .qcount{
-  font-size:12px;
-  color:var(--blue-dark);
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+  color:var(--red);
+  font-size:11px;
   font-weight:800;
+  letter-spacing:2px;
 }
 .question{
-  font:700 clamp(31px,5.5vw,49px)/1.08 'Space Grotesk';
-  letter-spacing:-1.8px;
-  margin:15px 0 28px;
   color:var(--navy);
+  font:700 clamp(31px,5.5vw,49px)/1.08 'Space Grotesk';
+  letter-spacing:-1.7px;
+  margin:15px 0 28px;
 }
 .answers{
   display:grid;
@@ -340,30 +387,28 @@ footer strong{color:var(--navy)}
   gap:12px;
 }
 .answer{
-  padding:20px;
-  border:1px solid var(--line);
-  border-radius:16px;
   background:white;
   color:var(--navy);
-  text-align:left;
-  font:600 15px/1.5 'DM Sans';
-  cursor:pointer;
+  border:1px solid var(--line);
+  border-left:4px solid transparent;
+  padding:20px;
   min-height:90px;
+  text-align:left;
+  font:600 14px/1.55 'DM Sans';
   transition:.18s;
 }
 .answer:hover{
-  border-color:var(--blue);
-  background:#F0FAFE;
+  border-left-color:var(--red);
+  border-color:var(--red);
   transform:translateY(-2px);
-  box-shadow:0 8px 20px #0098D915;
+  box-shadow:5px 5px 0 #071B3610;
 }
 .back{
   background:transparent;
   border:0;
   color:var(--muted);
-  margin-top:22px;
-  cursor:pointer;
-  padding:10px 0;
+  padding:15px 0;
+  margin-top:15px;
 }
 
 /* RESULTADO */
@@ -374,138 +419,119 @@ footer strong{color:var(--navy)}
 }
 .result.show{display:block}
 .resultcard{
-  border-radius:25px;
-  overflow:hidden;
-  padding:32px;
-  background:linear-gradient(135deg,var(--blue),var(--navy) 85%);
-  color:white;
   position:relative;
-  min-height:470px;
-  border:1px solid #FFFFFF40;
+  overflow:hidden;
+  min-height:480px;
+  padding:34px;
+  color:white;
+  background:var(--navy);
+  border:0;
+}
+.resultcard:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.15;
+  background:repeating-linear-gradient(135deg,transparent 0 25px,#fff 26px 27px,transparent 28px 52px);
 }
 .resultcard:after{
   content:"";
   position:absolute;
-  width:380px;
-  height:380px;
-  border:1px solid #FFFFFF30;
+  width:360px;
+  height:360px;
+  border:2px solid #E6001266;
   border-radius:50%;
-  right:-130px;
-  bottom:-180px;
-  box-shadow:0 0 0 35px #FFFFFF09,0 0 0 70px #FFFFFF06;
-  pointer-events:none;
+  right:-140px;
+  bottom:-160px;
+  box-shadow:0 0 0 30px #E6001218,0 0 0 60px #E6001210;
 }
+.result-content{position:relative;z-index:1}
 .r-label{
-  font-size:11px;
+  font-size:10px;
   font-weight:800;
   letter-spacing:2px;
-  color:#D8F5FF;
-  position:relative;
-  z-index:1;
+  color:#FF6671;
 }
 .r-family{
   display:inline-block;
   margin-top:28px;
   padding:8px 12px;
-  border:1px solid #FFFFFF65;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  color:white;
-  position:relative;
-  z-index:1;
-}
-.resultcard h2{
-  font:700 clamp(39px,7vw,70px)/.94 'Space Grotesk';
-  letter-spacing:-4px;
-  margin:18px 0 12px;
-  max-width:540px;
-  position:relative;
-  z-index:1;
-}
-.r-personality{
-  font-size:18px;
-  font-weight:700;
-  color:#D9F5FF;
-  position:relative;
-  z-index:1;
-}
-.r-description{
-  max-width:490px;
-  margin-top:16px;
-  line-height:1.6;
-  font-size:14px;
-  color:#E7F2F8;
-  position:relative;
-  z-index:1;
-}
-.r-meta{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:22px;
-  position:relative;
-  z-index:1;
-}
-.pill{
-  background:#00115155;
-  color:white;
-  padding:10px 14px;
-  border:1px solid #FFFFFF45;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:700;
-}
-.r-car{
-  font-size:100px;
-  position:absolute;
-  right:28px;
-  bottom:70px;
-  filter:drop-shadow(0 12px 8px #0005);
-  z-index:1;
-}
-.r-bottom{
-  position:relative;
-  margin-top:35px;
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:10px;
+  border:1px solid #FFFFFF70;
   font-size:10px;
   font-weight:800;
   letter-spacing:1.4px;
+}
+.resultcard h2{
+  font:700 clamp(38px,7vw,68px)/.95 'Space Grotesk';
+  letter-spacing:-3px;
+  margin:19px 0 12px;
+  max-width:540px;
+}
+.r-personality{
+  font-size:15px;
+  font-weight:800;
+  color:#FF6671;
+}
+.r-description{
+  max-width:520px;
+  margin-top:18px;
+  font-size:14px;
+  line-height:1.65;
+  color:#E6EAF0;
+}
+.r-meta{margin-top:22px}
+.pill{
+  display:inline-block;
+  padding:10px 14px;
+  color:white;
+  background:var(--red);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.r-car{
+  position:absolute;
+  right:30px;
+  bottom:65px;
+  font-size:95px;
   z-index:1;
-  color:#D7F4FF;
+  filter:drop-shadow(0 12px 6px #0008);
+}
+.r-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:32px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  color:#B8C2D0;
 }
 .result-actions{
   display:flex;
-  gap:12px;
   flex-wrap:wrap;
+  gap:12px;
   margin:18px 0;
 }
 .secondary{
-  background:white;
-  color:var(--navy);
-  border:1px solid var(--line);
-  border-radius:999px;
   padding:14px 20px;
-  font-weight:700;
-  cursor:pointer;
+  border:1px solid var(--navy);
+  background:transparent;
+  color:var(--navy);
+  font-weight:800;
+  font-size:12px;
 }
-.secondary:hover{border-color:var(--blue)}
+.secondary:hover{background:var(--navy);color:white}
 .matchnote{
-  background:#F0F8FC;
-  border:1px solid #D8EAF3;
-  border-radius:16px;
-  padding:19px;
-  color:#52617A;
-  line-height:1.6;
+  padding:18px;
+  border-left:4px solid var(--red);
+  background:white;
+  color:var(--muted);
   font-size:13px;
+  line-height:1.6;
 }
 .matchnote strong{color:var(--navy)}
 
-/* RESPONSIVE */
 @media(max-width:760px){
   .hero{
     grid-template-columns:1fr;
@@ -513,31 +539,26 @@ footer strong{color:var(--navy)}
     min-height:auto;
   }
   .hero h1{letter-spacing:-4px}
-  .art{height:390px}
-  .orb{width:280px;height:280px}
-  .art-card{width:250px;height:330px}
-  .art-card h2{font-size:34px;margin-top:27px}
-  .car-shape{font-size:90px}
-  .s1{left:5px}
-  .s2{right:0}
+  .art{height:420px}
+  .art-circle{width:280px;height:280px}
+  .art-card{width:260px;height:350px}
+  .art-card h2{font-size:34px;margin-top:32px}
+  .hero-car{font-size:95px}
+  .sticker.one{left:0}
+  .sticker.two{right:0}
   .steps{grid-template-columns:1fr}
   .answers{grid-template-columns:1fr}
-  .resultcard{padding:24px}
-  .resultcard h2{letter-spacing:-2.5px}
+  .resultcard{padding:25px}
   .r-car{
-    font-size:70px;
     position:relative;
-    right:auto;
-    bottom:auto;
     display:block;
     text-align:right;
-    margin-top:-5px;
-  }
-  .r-bottom{
-    margin-top:20px;
-    left:auto;
     right:auto;
+    bottom:auto;
+    font-size:75px;
+    margin-top:5px;
   }
+  .r-bottom{margin-top:20px}
   footer{flex-direction:column}
 }
 </style>
@@ -545,7 +566,7 @@ footer strong{color:var(--navy)}
 
 <body>
 
-<header class="wrap top">
+<header class="wrap">
   <div class="brand">SUZUKI<span> MATCH</span></div>
   <div class="edition">Descubre tu ADN · 2026</div>
 </header>
@@ -553,50 +574,46 @@ footer strong{color:var(--navy)}
 <main id="home">
 
   <section class="wrap hero">
-    <div>
+    <div class="pattern-lines"></div>
+
+    <div class="hero-copy">
       <div class="eyebrow">Una experiencia para descubrirte</div>
 
       <h1>
         TU VIDA<br>
-        TIENE <em>ADN</em><br>
+        TIENE <span class="red">ADN</span><br>
         SUZUKI.
       </h1>
 
-      <p class="intro">
+      <p>
         <strong>HAY ALGO DE SUZUKI EN TI.</strong>
         Tu forma de ver la vida dice mucho de ti. Responde unas preguntas y descubre qué personalidad Suzuki va contigo.
       </p>
 
-      <button class="cta" onclick="startQuiz()">
-        DESCUBRIR MI MATCH ↗
-      </button>
-
-      <div class="tiny">
-        9 preguntas · 13 personalidades · 1 match muy tuyo
-      </div>
+      <button class="cta" onclick="startQuiz()">DESCUBRIR MI MATCH ↗</button>
+      <div class="tiny">9 preguntas · 13 personalidades · 1 match muy tuyo</div>
     </div>
 
     <div class="art">
-      <div class="orb"></div>
-      <div class="sticker s1">¿QUÉ SUZUKI VA CONTIGO?</div>
+      <div class="art-circle"></div>
+      <div class="sticker one">¿QUÉ SUZUKI VA CONTIGO?</div>
 
       <div class="art-card">
-        <div class="tag">SUZUKI MATCH / PERSONALITY TEST</div>
-        <h2>TU VIDA<br>TIENE <em>ADN</em><br>SUZUKI.</h2>
-        <div class="sub">
-          Hay algo de Suzuki en ti. Descubre qué modelo refleja tu personalidad.
+        <div class="card-content">
+          <div class="card-tag">SUZUKI MATCH / PERSONALITY TEST</div>
+          <h2>HAY ALGO<br>DE SUZUKI<br>EN TI.</h2>
+          <p>Descubre qué modelo refleja tu personalidad y tu manera de vivir.</p>
+          <div class="hero-car">🚗</div>
         </div>
-        <div class="car-shape">🚙</div>
       </div>
 
-      <div class="sticker s2">100% A TU MANERA ✳</div>
+      <div class="sticker two">TU MATCH TE ESPERA ✳</div>
     </div>
   </section>
 
   <section class="wrap section">
     <div class="eyebrow">Así funciona</div>
     <h2>Una forma distinta<br>de descubrir tu match.</h2>
-
     <p class="lead">
       Responde unas preguntas sobre tus gustos, tu personalidad y tu manera de vivir. Al final descubrirás cuál de las 13 personalidades Suzuki se parece más a ti.
     </p>
@@ -607,13 +624,11 @@ footer strong{color:var(--navy)}
         <h3>Responde</h3>
         <p>Elige las respuestas que más se parezcan a ti. No hay respuestas buenas ni malas.</p>
       </div>
-
       <div class="step">
         <b>02</b>
         <h3>Descubre tu match</h3>
         <p>Conoce tu personalidad y el modelo Suzuki que mejor representa tu estilo.</p>
       </div>
-
       <div class="step">
         <b>03</b>
         <h3>Compártelo</h3>
@@ -633,20 +648,14 @@ footer strong{color:var(--navy)}
 <!-- TEST -->
 <div class="overlay" id="quizOverlay">
   <div class="quiz">
-
     <div class="quiztop">
       <div class="brand">SUZUKI<span> MATCH</span></div>
-      <button class="close" onclick="closeQuiz()" aria-label="Cerrar">×</button>
+      <button class="close" onclick="closeQuiz()">×</button>
     </div>
-
-    <div class="progress">
-      <div class="bar" id="bar"></div>
-    </div>
-
+    <div class="progress"><div class="bar" id="bar"></div></div>
     <div class="qcount" id="qcount"></div>
     <h2 class="question" id="question"></h2>
     <div class="answers" id="answers"></div>
-
     <button class="back" id="back" onclick="prevQuestion()">← Volver</button>
   </div>
 </div>
@@ -655,10 +664,9 @@ footer strong{color:var(--navy)}
 <!-- RESULTADO -->
 <div class="overlay" id="resultOverlay">
   <div class="result show">
-
     <div class="quiztop">
       <div class="brand">SUZUKI<span> MATCH</span></div>
-      <button class="close" onclick="closeResult()" aria-label="Cerrar">×</button>
+      <button class="close" onclick="closeResult()">×</button>
     </div>
 
     <div class="resultcard" id="resultcard"></div>
@@ -673,544 +681,348 @@ footer strong{color:var(--navy)}
       <strong>Tu personalidad Suzuki ya tiene nombre.</strong><br>
       Esta versión muestra tu resultado en este dispositivo. La comunidad y las coincidencias entre perfiles se desarrollarán en una siguiente etapa.
     </div>
-
   </div>
 </div>
 
 
 <script>
-
-/* PREGUNTAS Y ASIGNACIÓN DE MODELOS */
-
 const questions = [
-
-  {
-    q:"Te cancelan todos tus pendientes y tienes el día libre. ¿Qué haces?",
-    a:[
-      ["Me escapo a algún lugar fuera de la ciudad.","Explorador","Jimny 3P"],
-      ["Aprovecho para hacer algo que tenía ganas de probar.","Versátil","Fronx"],
-      ["Me quedo en casa y disfruto no tener nada pendiente.","Práctico","Alto"],
-      ["Organizo algo para pasar el día con mi gente.","Familiar","XL7"]
-    ]
-  },
-
-  {
-    q:"¿Qué suele despertar más tu curiosidad?",
-    a:[
-      ["Saber cómo funcionan las cosas.","Práctico","S-Presso"],
-      ["Descubrir nuevas ideas y tecnologías.","Innovador","Across"],
-      ["Conocer historias y personas diferentes.","Urbano","Baleno"],
-      ["Explorar lugares que no conozco.","Explorador","Jimny 5P"]
-    ]
-  },
-
-  {
-    q:"Cuando estás con tu grupo de amigos, normalmente eres quien…",
-    a:[
-      ["Se asegura de que todos estén incluidos.","Familiar","XL7"],
-      ["Encuentra soluciones cuando algo se complica.","Práctico","S-Presso"],
-      ["Propone ideas fuera de lo común.","Innovador","Across"],
-      ["Se apunta a cualquier ocurrencia.","Versátil","Fronx"]
-    ]
-  },
-
-  {
-    q:"¿Qué cosa disfrutas especialmente en tu tiempo libre?",
-    a:[
-      ["Disfrutar de mis gustos, sin tener que seguir ninguna rutina.","Urbano","Baleno"],
-      ["Organizar mis cosas y dejar todo en orden.","Práctico","Celerio"],
-      ["Aprender algo o dedicarme a algún proyecto personal.","Versátil","e-VITARA"],
-      ["Compartir tiempo con las personas que quiero.","Familiar","APV"]
-    ]
-  },
-
-  {
-    q:"Si tuvieras un fin de semana completamente libre, ¿qué elegirías?",
-    a:[
-      ["Conocer un lugar interesante, aunque quede lejos.","Explorador","Jimny 5P"],
-      ["Hacer algo que nunca he probado.","Versátil","e-VITARA"],
-      ["Descansar, comer rico y olvidarme del reloj.","Práctico","Alto"],
-      ["Ir a un concierto, una feria o reunirme con amigos.","Urbano","Swift"]
-    ]
-  },
-
-  {
-    q:"¿Qué valoras más cuando eliges cómo hacer las cosas?",
-    a:[
-      ["Que tenga sentido, sea ingenioso y me permita aprovechar bien mis recursos.","Práctico","Celerio"],
-      ["Que pueda compartirlo con las personas que quiero.","Familiar","XL7"],
-      ["Que me dé distintas posibilidades y no me limite a una sola forma de hacer las cosas.","Versátil","Fronx"],
-      ["Que tenga buenos detalles, tecnología y una propuesta diferente.","Innovador","Across"]
-    ]
-  },
-
-  {
-    q:"Cuando un día no sale como esperabas, ¿cómo reaccionas?",
-    a:[
-      ["Improviso y veo qué sucede.","Explorador","Jimny 3P"],
-      ["Cambio de enfoque y continúo.","Urbano","Swift"],
-      ["Me frustro y prefiero tomarme un tiempo.","Práctico","Celerio"],
-      ["Busco apoyo en alguien cercano.","Familiar","APV"]
-    ]
-  },
-
-  {
-    q:"Si pudieras elegir un ambiente para pasar el día, ¿cuál sería?",
-    a:[
-      ["Una ciudad llena de movimiento.","Urbano","Dzire"],
-      ["Un paisaje rodeado de naturaleza.","Explorador","Jimny 3P"],
-      ["Un lugar cerca del mar.","Versátil","e-VITARA"],
-      ["Un espacio tranquilo y acogedor.","Práctico","Celerio"]
-    ]
-  },
-
-  {
-    q:"¿Qué te cuesta más dejar de lado cuando tienes que elegir?",
-    a:[
-      ["Mi independencia y libertad.","Urbano","Dzire"],
-      ["La tranquilidad y comodidad que tanto disfruto.","Práctico","Alto"],
-      ["El tiempo con las personas que quiero.","Familiar","APV"],
-      ["Mi curiosidad por probar algo diferente.","Innovador","Across"]
-    ]
-  }
-
+{
+ q:"Te cancelan todos tus pendientes y tienes el día libre. ¿Qué haces?",
+ a:[
+  ["Me escapo a algún lugar fuera de la ciudad.","Explorador","Jimny 3P"],
+  ["Aprovecho para hacer algo que tenía ganas de probar.","Versátil","Fronx"],
+  ["Me quedo en casa y disfruto no tener nada pendiente.","Práctico","Alto"],
+  ["Organizo algo para pasar el día con mi gente.","Familiar","XL7"]
+ ]
+},
+{
+ q:"¿Qué suele despertar más tu curiosidad?",
+ a:[
+  ["Saber cómo funcionan las cosas.","Práctico","S-Presso"],
+  ["Descubrir nuevas ideas y tecnologías.","Innovador","Across"],
+  ["Conocer historias y personas diferentes.","Urbano","Baleno"],
+  ["Explorar lugares que no conozco.","Explorador","Jimny 5P"]
+ ]
+},
+{
+ q:"Cuando estás con tu grupo de amigos, normalmente eres quien…",
+ a:[
+  ["Se asegura de que todos estén incluidos.","Familiar","XL7"],
+  ["Encuentra soluciones cuando algo se complica.","Práctico","S-Presso"],
+  ["Propone ideas fuera de lo común.","Innovador","Across"],
+  ["Se apunta a cualquier ocurrencia.","Versátil","Fronx"]
+ ]
+},
+{
+ q:"¿Qué cosa disfrutas especialmente en tu tiempo libre?",
+ a:[
+  ["Disfrutar de mis gustos, sin tener que seguir ninguna rutina.","Urbano","Baleno"],
+  ["Organizar mis cosas y dejar todo en orden.","Práctico","Celerio"],
+  ["Aprender algo o dedicarme a algún proyecto personal.","Versátil","e-VITARA"],
+  ["Compartir tiempo con las personas que quiero.","Familiar","APV"]
+ ]
+},
+{
+ q:"Si tuvieras un fin de semana completamente libre, ¿qué elegirías?",
+ a:[
+  ["Conocer un lugar interesante, aunque quede lejos.","Explorador","Jimny 5P"],
+  ["Hacer algo que nunca he probado.","Versátil","e-VITARA"],
+  ["Descansar, comer rico y olvidarme del reloj.","Práctico","Alto"],
+  ["Ir a un concierto, una feria o reunirme con amigos.","Urbano","Swift"]
+ ]
+},
+{
+ q:"¿Qué valoras más cuando eliges cómo hacer las cosas?",
+ a:[
+  ["Que tenga sentido, sea ingenioso y me permita aprovechar bien mis recursos.","Práctico","Celerio"],
+  ["Que pueda compartirlo con las personas que quiero.","Familiar","XL7"],
+  ["Que me dé distintas posibilidades y no me limite a una sola forma de hacer las cosas.","Versátil","Fronx"],
+  ["Que tenga buenos detalles, tecnología y una propuesta diferente.","Innovador","Across"]
+ ]
+},
+{
+ q:"Cuando un día no sale como esperabas, ¿cómo reaccionas?",
+ a:[
+  ["Improviso y veo qué sucede.","Explorador","Jimny 3P"],
+  ["Cambio de enfoque y continúo.","Urbano","Swift"],
+  ["Me frustro y prefiero tomarme un tiempo.","Práctico","Celerio"],
+  ["Busco apoyo en alguien cercano.","Familiar","APV"]
+ ]
+},
+{
+ q:"Si pudieras elegir un ambiente para pasar el día, ¿cuál sería?",
+ a:[
+  ["Una ciudad llena de movimiento.","Urbano","Dzire"],
+  ["Un paisaje rodeado de naturaleza.","Explorador","Jimny 3P"],
+  ["Un lugar cerca del mar.","Versátil","e-VITARA"],
+  ["Un espacio tranquilo y acogedor.","Práctico","Celerio"]
+ ]
+},
+{
+ q:"¿Qué te cuesta más dejar de lado cuando tienes que elegir?",
+ a:[
+  ["Mi independencia y libertad.","Urbano","Dzire"],
+  ["La tranquilidad y comodidad que tanto disfruto.","Práctico","Alto"],
+  ["El tiempo con las personas que quiero.","Familiar","APV"],
+  ["Mi curiosidad por probar algo diferente.","Innovador","Across"]
+ ]
+}
 ];
 
-
-/* 13 PERSONALIDADES SUZUKI */
-
 const profiles = {
-
-  "Jimny 3P":{
-    archetype:"Explorador",
-    personality:"Aventurero",
-    name:"EXPLORADOR AVENTURERO",
-    line:"Siempre hay algo nuevo por descubrir.",
-    model:"SUZUKI JIMNY 3 PUERTAS",
-    car:"🚙",
-    color:"#155D83",
-    desc:"No necesitas demasiadas razones para salir de la rutina. Te atraen los lugares inesperados, disfrutas los desafíos y encuentras emoción en descubrir lo que hay más allá de lo conocido. Eres independiente, espontáneo y siempre estás dispuesto a vivir algo diferente."
-  },
-
-  "Jimny 5P":{
-    archetype:"Explorador",
-    personality:"Sociable",
-    name:"EXPLORADOR SOCIABLE",
-    line:"Las mejores historias también se comparten.",
-    model:"SUZUKI JIMNY 5 PUERTAS",
-    car:"🚙",
-    color:"#236B8C",
-    desc:"Disfrutas descubrir lugares, conocer personas y sumar nuevas experiencias. Siempre encuentras una excusa para reunir a tus amigos y convertir cualquier salida en una buena historia. Eres sociable, curioso y disfrutas compartir lo que descubres."
-  },
-
-  "Swift":{
-    archetype:"Urbano",
-    personality:"Ágil",
-    name:"URBANO ÁGIL",
-    line:"Siempre hay algo interesante en cada día.",
-    model:"SUZUKI SWIFT",
-    car:"🚗",
-    color:"#155D83",
-    desc:"Te gusta mantenerte en movimiento y encontrar algo especial en cada día. Disfrutas descubrir lugares, salir con amigos, probar cosas nuevas y darte pequeños gustos. Tienes energía, espontaneidad y ese encanto natural que hace que siempre tengas algo interesante entre manos."
-  },
-
-  "Baleno":{
-    archetype:"Urbano",
-    personality:"Creativo",
-    name:"URBANO CREATIVO",
-    line:"Todo tiene más estilo con tu toque personal.",
-    model:"SUZUKI BALENO",
-    car:"🚗",
-    color:"#155D83",
-    desc:"Encuentras inspiración en los detalles y disfrutas expresar quién eres a través de lo que haces. Te gusta la música, el diseño, descubrir nuevas tendencias y darle tu propio toque a las cosas. Eres auténtico, expresivo y disfrutas crear experiencias que llevan tu sello personal."
-  },
-
-  "Dzire":{
-    archetype:"Urbano",
-    personality:"Independiente",
-    name:"URBANO INDEPENDIENTE",
-    line:"Tu estilo habla antes que tú.",
-    model:"SUZUKI DZIRE",
-    car:"🚘",
-    color:"#155D83",
-    desc:"Tienes objetivos claros y disfrutas construir tu propio camino con determinación. Valoras tu tiempo, cuidas los detalles y sabes desenvolverte con seguridad en distintos entornos. Eres organizado, elegante y proyectas una imagen que habla de tu personalidad sin necesidad de llamar la atención."
-  },
-
-  "Fronx":{
-    archetype:"Versátil",
-    personality:"Inquieto",
-    name:"VERSÁTIL INQUIETO",
-    line:"La curiosidad siempre te lleva a algo nuevo.",
-    model:"SUZUKI FRONX",
-    car:"🚙",
-    color:"#007DB8",
-    desc:"Te gusta cambiar de escenario, descubrir cosas nuevas y mantener la curiosidad despierta. Disfrutas combinar distintos intereses, improvisar y encontrar algo interesante incluso en los días más comunes. Eres espontáneo, dinámico y difícil de encasillar."
-  },
-
-  "e-VITARA":{
-    archetype:"Versátil",
-    personality:"Evolutivo",
-    name:"VERSÁTIL EVOLUTIVO",
-    line:"Siempre hay otra forma de hacer las cosas.",
-    model:"SUZUKI e-VITARA",
-    car:"⚡",
-    color:"#007D86",
-    desc:"Te entusiasma descubrir nuevas posibilidades y explorar formas diferentes de hacer las cosas. Tienes curiosidad por lo que viene, disfrutas aprender y estás abierto a cambiar tus hábitos cuando encuentras una mejor manera de vivir. Valoras los pequeños gestos, disfrutas rodearte de naturaleza y procuras que tus decisiones también hagan bien a tu entorno. Eres curioso, consciente y visionario."
-  },
-
-  "S-Presso":{
-    archetype:"Práctico",
-    personality:"Estratégico",
-    name:"PRÁCTICO ESTRATÉGICO",
-    line:"Tu estilo no necesita seguir las reglas.",
-    model:"SUZUKI S-PRESSO",
-    car:"🚙",
-    color:"#007DB8",
-    desc:"No necesitas seguir tendencias para tener estilo propio. Te gusta encontrar alternativas, probar cosas diferentes y darle tu toque personal a todo lo que haces. Tienes una personalidad auténtica, ingeniosa y un gusto especial por aquello que se sale de lo convencional."
-  },
-
-  "Celerio":{
-    archetype:"Práctico",
-    personality:"Inteligente",
-    name:"PRÁCTICO INTELIGENTE",
-    line:"La sencillez también puede tener mucho estilo.",
-    model:"SUZUKI CELERIO",
-    car:"🚗",
-    color:"#007DB8",
-    desc:"Disfrutas de las cosas bien hechas y encuentras belleza en los detalles. Te gusta mantener un estilo cuidado, elegir con criterio y encontrar el equilibrio entre comodidad y sencillez. Eres práctico, elegante y tienes una forma muy natural de hacer que todo se vea bien."
-  },
-
-  "Alto":{
-    archetype:"Práctico",
-    personality:"Descomplicado",
-    name:"PRÁCTICO DESCOMPLICADO",
-    line:"Lo bueno también está en las cosas simples.",
-    model:"SUZUKI ALTO",
-    car:"🚗",
-    color:"#007DB8",
-    desc:"Disfrutas encontrarle el lado bueno a cada día y sabes valorar las pequeñas cosas. Te gusta mantener las cosas simples, aprovechar tu tiempo y dedicar energía a lo que realmente disfrutas. Eres espontáneo, optimista y tienes una actitud ligera ante la vida."
-  },
-
-  "XL7":{
-    archetype:"Familiar",
-    personality:"Compañero",
-    name:"FAMILIAR COMPAÑERO",
-    line:"Siempre encuentras la manera de estar presente.",
-    model:"SUZUKI XL7",
-    car:"🚙",
-    color:"#007D86",
-    desc:"Disfrutas estar cerca de las personas que quieres y siempre encuentras la manera de acompañarlas. Te gusta compartir experiencias, estar presente en los pequeños momentos y hacer que todos se sientan incluidos. Eres cercano, atento y de esas personas con las que siempre se puede contar."
-  },
-
-  "APV":{
-    archetype:"Familiar",
-    personality:"Multifacético",
-    name:"FAMILIAR MULTIFACÉTICO",
-    line:"Siempre hay una forma de sumar.",
-    model:"SUZUKI APV",
-    car:"🚐",
-    color:"#007D86",
-    desc:"Tienes facilidad para reunir personas, organizar encuentros y desenvolverte en situaciones muy distintas. Disfrutas ser parte de diferentes experiencias y siempre encuentras una forma de aportar. Eres sociable, colaborador y tienes una gran capacidad para hacer que las cosas sucedan."
-  },
-
-  "Across":{
-    archetype:"Innovador",
-    personality:"Vanguardista",
-    name:"INNOVADOR VANGUARDISTA",
-    line:"Movimiento hecho arte.",
-    model:"SUZUKI ACROSS",
-    car:"🚘",
-    color:"#001151",
-    desc:"Disfrutas rodearte de aquello que combina tecnología, diseño y sofisticación. Te atraen las propuestas innovadoras, los detalles bien pensados y las experiencias que despiertan tus sentidos. Tienes una personalidad segura, un estilo propio y una presencia que destaca naturalmente. Para ti, cada detalle cuenta y hasta la forma de moverte puede convertirse en una expresión de arte."
-  }
-
+"Jimny 3P":{
+ archetype:"Explorador",personality:"Aventurero",
+ name:"EXPLORADOR AVENTURERO",line:"Siempre hay algo nuevo por descubrir.",
+ model:"SUZUKI JIMNY 3 PUERTAS",car:"🚙",
+ desc:"No necesitas demasiadas razones para salir de la rutina. Te atraen los lugares inesperados, disfrutas los desafíos y encuentras emoción en descubrir lo que hay más allá de lo conocido. Eres independiente, espontáneo y siempre estás dispuesto a vivir algo diferente."
+},
+"Jimny 5P":{
+ archetype:"Explorador",personality:"Sociable",
+ name:"EXPLORADOR SOCIABLE",line:"Las mejores historias también se comparten.",
+ model:"SUZUKI JIMNY 5 PUERTAS",car:"🚙",
+ desc:"Disfrutas descubrir lugares, conocer personas y sumar nuevas experiencias. Siempre encuentras una excusa para reunir a tus amigos y convertir cualquier salida en una buena historia. Eres sociable, curioso y disfrutas compartir lo que descubres."
+},
+"Swift":{
+ archetype:"Urbano",personality:"Ágil",
+ name:"URBANO ÁGIL",line:"Siempre hay algo interesante en cada día.",
+ model:"SUZUKI SWIFT",car:"🚗",
+ desc:"Te gusta mantenerte en movimiento y encontrar algo especial en cada día. Disfrutas descubrir lugares, salir con amigos, probar cosas nuevas y darte pequeños gustos. Tienes energía, espontaneidad y ese encanto natural que hace que siempre tengas algo interesante entre manos."
+},
+"Baleno":{
+ archetype:"Urbano",personality:"Creativo",
+ name:"URBANO CREATIVO",line:"Todo tiene más estilo con tu toque personal.",
+ model:"SUZUKI BALENO",car:"🚗",
+ desc:"Encuentras inspiración en los detalles y disfrutas expresar quién eres a través de lo que haces. Te gusta la música, el diseño, descubrir nuevas tendencias y darle tu propio toque a las cosas. Eres auténtico, expresivo y disfrutas crear experiencias que llevan tu sello personal."
+},
+"Dzire":{
+ archetype:"Urbano",personality:"Independiente",
+ name:"URBANO INDEPENDIENTE",line:"Tu estilo habla antes que tú.",
+ model:"SUZUKI DZIRE",car:"🚘",
+ desc:"Tienes objetivos claros y disfrutas construir tu propio camino con determinación. Valoras tu tiempo, cuidas los detalles y sabes desenvolverte con seguridad en distintos entornos. Eres organizado, elegante y proyectas una imagen que habla de tu personalidad sin necesidad de llamar la atención."
+},
+"Fronx":{
+ archetype:"Versátil",personality:"Inquieto",
+ name:"VERSÁTIL INQUIETO",line:"La curiosidad siempre te lleva a algo nuevo.",
+ model:"SUZUKI FRONX",car:"🚙",
+ desc:"Te gusta cambiar de escenario, descubrir cosas nuevas y mantener la curiosidad despierta. Disfrutas combinar distintos intereses, improvisar y encontrar algo interesante incluso en los días más comunes. Eres espontáneo, dinámico y difícil de encasillar."
+},
+"e-VITARA":{
+ archetype:"Versátil",personality:"Evolutivo",
+ name:"VERSÁTIL EVOLUTIVO",line:"Siempre hay otra forma de hacer las cosas.",
+ model:"SUZUKI e-VITARA",car:"⚡",
+ desc:"Te entusiasma descubrir nuevas posibilidades y explorar formas diferentes de hacer las cosas. Tienes curiosidad por lo que viene, disfrutas aprender y estás abierto a cambiar tus hábitos cuando encuentras una mejor manera de vivir. Valoras los pequeños gestos, disfrutas rodearte de naturaleza y procuras que tus decisiones también hagan bien a tu entorno. Eres curioso, consciente y visionario."
+},
+"S-Presso":{
+ archetype:"Práctico",personality:"Estratégico",
+ name:"PRÁCTICO ESTRATÉGICO",line:"Tu estilo no necesita seguir las reglas.",
+ model:"SUZUKI S-PRESSO",car:"🚙",
+ desc:"No necesitas seguir tendencias para tener estilo propio. Te gusta encontrar alternativas, probar cosas diferentes y darle tu toque personal a todo lo que haces. Tienes una personalidad auténtica, ingeniosa y un gusto especial por aquello que se sale de lo convencional."
+},
+"Celerio":{
+ archetype:"Práctico",personality:"Inteligente",
+ name:"PRÁCTICO INTELIGENTE",line:"La sencillez también puede tener mucho estilo.",
+ model:"SUZUKI CELERIO",car:"🚗",
+ desc:"Disfrutas de las cosas bien hechas y encuentras belleza en los detalles. Te gusta mantener un estilo cuidado, elegir con criterio y encontrar el equilibrio entre comodidad y sencillez. Eres práctico, elegante y tienes una forma muy natural de hacer que todo se vea bien."
+},
+"Alto":{
+ archetype:"Práctico",personality:"Descomplicado",
+ name:"PRÁCTICO DESCOMPLICADO",line:"Lo bueno también está en las cosas simples.",
+ model:"SUZUKI ALTO",car:"🚗",
+ desc:"Disfrutas encontrarle el lado bueno a cada día y sabes valorar las pequeñas cosas. Te gusta mantener las cosas simples, aprovechar tu tiempo y dedicar energía a lo que realmente disfrutas. Eres espontáneo, optimista y tienes una actitud ligera ante la vida."
+},
+"XL7":{
+ archetype:"Familiar",personality:"Compañero",
+ name:"FAMILIAR COMPAÑERO",line:"Siempre encuentras la manera de estar presente.",
+ model:"SUZUKI XL7",car:"🚙",
+ desc:"Disfrutas estar cerca de las personas que quieres y siempre encuentras la manera de acompañarlas. Te gusta compartir experiencias, estar presente en los pequeños momentos y hacer que todos se sientan incluidos. Eres cercano, atento y de esas personas con las que siempre se puede contar."
+},
+"APV":{
+ archetype:"Familiar",personality:"Multifacético",
+ name:"FAMILIAR MULTIFACÉTICO",line:"Siempre hay una forma de sumar.",
+ model:"SUZUKI APV",car:"🚐",
+ desc:"Tienes facilidad para reunir personas, organizar encuentros y desenvolverte en situaciones muy distintas. Disfrutas ser parte de diferentes experiencias y siempre encuentras una forma de aportar. Eres sociable, colaborador y tienes una gran capacidad para hacer que las cosas sucedan."
+},
+"Across":{
+ archetype:"Innovador",personality:"Vanguardista",
+ name:"INNOVADOR VANGUARDISTA",line:"Movimiento hecho arte.",
+ model:"SUZUKI ACROSS",car:"🚘",
+ desc:"Disfrutas rodearte de aquello que combina tecnología, diseño y sofisticación. Te atraen las propuestas innovadoras, los detalles bien pensados y las experiencias que despiertan tus sentidos. Tienes una personalidad segura, un estilo propio y una presencia que destaca naturalmente. Para ti, cada detalle cuenta y hasta la forma de moverte puede convertirse en una expresión de arte."
+}
 };
-
-
-/* LÓGICA DEL TEST */
 
 let current=0;
 let answers=[];
 
 function startQuiz(){
-  current=0;
-  answers=[];
-  document.getElementById('quizOverlay').classList.add('show');
-  renderQuestion();
+ current=0;
+ answers=[];
+ document.getElementById('quizOverlay').classList.add('show');
+ renderQuestion();
 }
-
 function closeQuiz(){
-  document.getElementById('quizOverlay').classList.remove('show');
+ document.getElementById('quizOverlay').classList.remove('show');
 }
-
 function renderQuestion(){
-  const q=questions[current];
-
-  document.getElementById('qcount').textContent=
-    `PREGUNTA ${current+1} DE ${questions.length}`;
-
-  document.getElementById('bar').style.width=
-    (current/questions.length*100)+'%';
-
-  document.getElementById('question').textContent=q.q;
-
-  document.getElementById('back').style.visibility=
-    current===0?'hidden':'visible';
-
-  const box=document.getElementById('answers');
-  box.innerHTML='';
-
-  q.a.forEach(([label,archetype,model])=>{
-    const b=document.createElement('button');
-    b.className='answer';
-    b.textContent=label;
-    b.onclick=()=>choose(archetype,model);
-    box.appendChild(b);
-  });
+ const q=questions[current];
+ document.getElementById('qcount').textContent=`PREGUNTA ${current+1} DE ${questions.length}`;
+ document.getElementById('bar').style.width=(current/questions.length*100)+'%';
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('back').style.visibility=current===0?'hidden':'visible';
+ const box=document.getElementById('answers');
+ box.innerHTML='';
+ q.a.forEach(([label,archetype,model])=>{
+  const b=document.createElement('button');
+  b.className='answer';
+  b.textContent=label;
+  b.onclick=()=>choose(archetype,model);
+  box.appendChild(b);
+ });
 }
-
 function choose(archetype,model){
-  answers[current]={archetype,model};
-
-  if(current<questions.length-1){
-    current++;
-    renderQuestion();
-  }else{
-    showResult();
-  }
+ answers[current]={archetype,model};
+ if(current<questions.length-1){
+  current++;
+  renderQuestion();
+ }else showResult();
 }
-
 function prevQuestion(){
-  if(current>0){
-    current--;
-    renderQuestion();
-  }
+ if(current>0){current--;renderQuestion();}
 }
-
-
-/* CÁLCULO DEL RESULTADO */
 
 function showResult(){
+ const archetypeTotals={},archetypeScores={},modelTotals={},modelScores={},latestArchetype={},latestModel={};
 
-  const archetypeTotals={};
-  const archetypeScores={};
-  const modelTotals={};
-  const modelScores={};
-  const latestArchetype={};
-  const latestModel={};
+ questions.forEach(q=>q.a.forEach(([,a,m])=>{
+  archetypeTotals[a]=(archetypeTotals[a]||0)+1;
+  modelTotals[m]=(modelTotals[m]||0)+1;
+ }));
 
-  questions.forEach(q=>{
-    q.a.forEach(([,archetype,model])=>{
-      archetypeTotals[archetype]=(archetypeTotals[archetype]||0)+1;
-      modelTotals[model]=(modelTotals[model]||0)+1;
-    });
-  });
+ answers.forEach((a,i)=>{
+  archetypeScores[a.archetype]=(archetypeScores[a.archetype]||0)+1;
+  modelScores[a.model]=(modelScores[a.model]||0)+1;
+  latestArchetype[a.archetype]=i;
+  latestModel[a.model]=i;
+ });
 
-  answers.forEach((answer,index)=>{
-    archetypeScores[answer.archetype]=
-      (archetypeScores[answer.archetype]||0)+1;
+ const winningArchetype=Object.keys(archetypeTotals).sort((a,b)=>{
+  const sa=(archetypeScores[a]||0)/archetypeTotals[a];
+  const sb=(archetypeScores[b]||0)/archetypeTotals[b];
+  if(sb!==sa)return sb-sa;
+  if((archetypeScores[b]||0)!==(archetypeScores[a]||0))return (archetypeScores[b]||0)-(archetypeScores[a]||0);
+  return (latestArchetype[b]??-1)-(latestArchetype[a]??-1);
+ })[0];
 
-    modelScores[answer.model]=
-      (modelScores[answer.model]||0)+1;
+ const candidates=Object.keys(modelTotals).filter(m=>profiles[m].archetype===winningArchetype);
 
-    latestArchetype[answer.archetype]=index;
-    latestModel[answer.model]=index;
-  });
+ const winningModel=candidates.sort((a,b)=>{
+  const sa=(modelScores[a]||0)/modelTotals[a];
+  const sb=(modelScores[b]||0)/modelTotals[b];
+  if(sb!==sa)return sb-sa;
+  if((modelScores[b]||0)!==(modelScores[a]||0))return (modelScores[b]||0)-(modelScores[a]||0);
+  return (latestModel[b]??-1)-(latestModel[a]??-1);
+ })[0];
 
-  const archetypes=Object.keys(archetypeTotals);
+ const p=profiles[winningModel];
+ document.getElementById('quizOverlay').classList.remove('show');
 
-  const winningArchetype=archetypes.sort((a,b)=>{
+ document.getElementById('resultcard').innerHTML=`
+  <div class="result-content">
+   <div class="r-label">SUZUKI MATCH · TU VIDA TIENE ADN SUZUKI</div>
+   <div class="r-family">TU FAMILIA · ${p.archetype.toUpperCase()}</div>
+   <h2>${p.name}</h2>
+   <div class="r-personality">TU PERSONALIDAD: ${p.personality.toUpperCase()}</div>
+   <div class="r-description">${p.desc}</div>
+   <div class="r-meta"><span class="pill">${p.model}</span></div>
+   <div class="r-bottom"><span>HAY ALGO DE SUZUKI EN TI.</span><span>SUZUKI MATCH ↗</span></div>
+  </div>
+  <div class="r-car">${p.car}</div>
+ `;
 
-    const scoreA=(archetypeScores[a]||0)/archetypeTotals[a];
-    const scoreB=(archetypeScores[b]||0)/archetypeTotals[b];
-
-    if(scoreB!==scoreA)return scoreB-scoreA;
-
-    if((archetypeScores[b]||0)!==(archetypeScores[a]||0)){
-      return (archetypeScores[b]||0)-(archetypeScores[a]||0);
-    }
-
-    return (latestArchetype[b]??-1)-(latestArchetype[a]??-1);
-
-  })[0];
-
-  const candidateModels=Object.keys(modelTotals).filter(
-    model=>profiles[model].archetype===winningArchetype
-  );
-
-  const winningModel=candidateModels.sort((a,b)=>{
-
-    const scoreA=(modelScores[a]||0)/modelTotals[a];
-    const scoreB=(modelScores[b]||0)/modelTotals[b];
-
-    if(scoreB!==scoreA)return scoreB-scoreA;
-
-    if((modelScores[b]||0)!==(modelScores[a]||0)){
-      return (modelScores[b]||0)-(modelScores[a]||0);
-    }
-
-    return (latestModel[b]??-1)-(latestModel[a]??-1);
-
-  })[0];
-
-  const p=profiles[winningModel];
-
-  document.getElementById('quizOverlay').classList.remove('show');
-
-  const card=document.getElementById('resultcard');
-
-  card.style.background=
-    `linear-gradient(135deg,${p.color},#001151 88%)`;
-
-  card.innerHTML=`
-    <div class="r-label">SUZUKI MATCH · TU VIDA TIENE ADN SUZUKI</div>
-
-    <div class="r-family">TU FAMILIA · ${p.archetype.toUpperCase()}</div>
-
-    <h2>${p.name}</h2>
-
-    <div class="r-personality">
-      TU PERSONALIDAD: ${p.personality.toUpperCase()}
-    </div>
-
-    <div class="r-description">${p.desc}</div>
-
-    <div class="r-meta">
-      <span class="pill">${p.model}</span>
-    </div>
-
-    <div class="r-car">${p.car}</div>
-
-    <div class="r-bottom">
-      <span>TU VIDA TIENE ADN SUZUKI.</span>
-      <span>SUZUKI MATCH ↗</span>
-    </div>
-  `;
-
-  document.getElementById('resultOverlay').classList.add('show');
-
-  window.lastProfile=p;
-  window.lastModel=winningModel;
-
-  document.getElementById('bar').style.width='100%';
+ document.getElementById('resultOverlay').classList.add('show');
+ window.lastProfile=p;
+ window.lastModel=winningModel;
+ document.getElementById('bar').style.width='100%';
 }
-
 function closeResult(){
-  document.getElementById('resultOverlay').classList.remove('show');
+ document.getElementById('resultOverlay').classList.remove('show');
 }
-
 function restart(){
-  closeResult();
-  startQuiz();
+ closeResult();
+ startQuiz();
 }
-
-
-/* COMPARTIR RESULTADO */
 
 function shareProfile(){
-
-  const p=window.lastProfile;
-  if(!p)return;
-
-  const msg=
-    `Mi Suzuki Match es ${p.name}. Mi familia es ${p.archetype} y mi personalidad es ${p.personality}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
-
-  if(navigator.share){
-    navigator.share({
-      title:'Mi Suzuki Match',
-      text:msg
-    }).catch(()=>{});
-
-  }else if(navigator.clipboard){
-
-    navigator.clipboard.writeText(msg)
-      .then(()=>alert('¡Texto copiado! Ya puedes compartirlo.'))
-      .catch(()=>alert(msg));
-
-  }else{
-    alert(msg);
-  }
+ const p=window.lastProfile;
+ if(!p)return;
+ const msg=`Mi Suzuki Match es ${p.name}. Mi familia es ${p.archetype} y mi personalidad es ${p.personality}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
+ if(navigator.share){
+  navigator.share({title:'Mi Suzuki Match',text:msg}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(msg).then(()=>alert('¡Texto copiado! Ya puedes compartirlo.')).catch(()=>alert(msg));
+ }else alert(msg);
 }
-
-
-/* DESCARGAR TARJETA */
 
 function downloadCard(){
+ const p=window.lastProfile;
+ if(!p)return;
 
-  const p=window.lastProfile;
-  if(!p)return;
+ const c=document.createElement('canvas');
+ c.width=1080;c.height=1350;
+ const x=c.getContext('2d');
 
-  const c=document.createElement('canvas');
-  c.width=1080;
-  c.height=1350;
+ const g=x.createLinearGradient(0,0,1080,1350);
+ g.addColorStop(0,'#E60012');
+ g.addColorStop(.42,'#071B36');
+ g.addColorStop(1,'#071B36');
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);
 
-  const x=c.getContext('2d');
+ x.strokeStyle='rgba(255,255,255,.13)';
+ x.lineWidth=2;
+ for(let i=-500;i<1500;i+=65){
+  x.beginPath();x.moveTo(i,0);x.lineTo(i+900,1350);x.stroke();
+ }
 
-  const g=x.createLinearGradient(0,0,1080,1350);
-  g.addColorStop(0,p.color);
-  g.addColorStop(1,'#001151');
+ x.fillStyle='#FFFFFF';
+ x.font='bold 32px Arial';
+ x.fillText('SUZUKI MATCH',70,90);
 
-  x.fillStyle=g;
-  x.fillRect(0,0,1080,1350);
+ x.fillStyle='#FF8A92';
+ x.font='bold 26px Arial';
+ x.fillText('TU FAMILIA',70,220);
 
-  /* Textura gráfica */
-  x.strokeStyle='rgba(255,255,255,.12)';
-  x.lineWidth=2;
+ x.fillStyle='#FFFFFF';
+ x.font='bold 45px Arial';
+ x.fillText(p.archetype.toUpperCase(),70,280);
 
-  for(let i=-500;i<1500;i+=65){
-    x.beginPath();
-    x.moveTo(i,0);
-    x.lineTo(i+900,1350);
-    x.stroke();
-  }
+ x.font='bold 65px Arial';
+ const words=p.name.split(' ');
+ let y=420;
+ words.forEach(word=>{x.fillText(word,70,y);y+=78;});
 
-  x.fillStyle='#FFFFFF';
-  x.font='bold 30px Arial';
-  x.fillText('SUZUKI MATCH',70,90);
+ x.fillStyle='#FF8A92';
+ x.font='bold 29px Arial';
+ x.fillText('TU PERSONALIDAD: '+p.personality.toUpperCase(),70,y+20);
 
-  x.fillStyle='#D9F5FF';
-  x.font='bold 25px Arial';
-  x.fillText('TU VIDA TIENE ADN SUZUKI',70,145);
+ x.fillStyle='#FFFFFF';
+ x.font='bold 33px Arial';
+ x.fillText(p.line,70,y+110,900);
 
-  x.font='bold 27px Arial';
-  x.fillText('TU FAMILIA',70,255);
+ x.font='160px Arial';
+ x.fillText(p.car,760,1030);
 
-  x.font='bold 42px Arial';
-  x.fillText(p.archetype.toUpperCase(),70,315);
+ x.font='bold 30px Arial';
+ x.fillText(p.model,70,1110);
 
-  x.font='bold 66px Arial';
+ x.fillStyle='#FFFFFF';
+ x.font='bold 25px Arial';
+ x.fillText('HAY ALGO DE SUZUKI EN TI.',70,1260);
 
-  const words=p.name.split(' ');
-  let y=445;
-
-  words.forEach(word=>{
-    x.fillText(word,70,y);
-    y+=78;
-  });
-
-  x.fillStyle='#D9F5FF';
-  x.font='bold 30px Arial';
-  x.fillText('TU PERSONALIDAD: '+p.personality.toUpperCase(),70,y+25);
-
-  x.fillStyle='#FFFFFF';
-  x.font='bold 34px Arial';
-  x.fillText(p.line,70,y+115,900);
-
-  x.font='160px Arial';
-  x.fillText(p.car,760,1030);
-
-  x.font='bold 30px Arial';
-  x.fillText(p.model,70,1110);
-
-  x.font='bold 25px Arial';
-  x.fillText('TU VIDA TIENE ADN SUZUKI · #SUZUKIMATCH',70,1260);
-
-  const a=document.createElement('a');
-  a.download='mi-suzuki-match.png';
-  a.href=c.toDataURL('image/png');
-  a.click();
+ const a=document.createElement('a');
+ a.download='mi-suzuki-match.png';
+ a.href=c.toDataURL('image/png');
+ a.click();
 }
-
 </script>
 </body>
 </html>
