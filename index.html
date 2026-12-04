@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F4F6F7">
+<meta name="theme-color" content="#102A43">
 <title>Suzuki Match</title>
 
 <style>
@@ -382,7 +382,7 @@ footer strong{color:var(--navy)}
   margin-top:15px;
 }
 
-/* TARJETA DE RESULTADO - ESTILO EDITORIAL */
+/* RESULTADO: DEGRADADO + BORDES REDONDEADOS */
 .result{
   display:none;
   width:min(760px,100%);
@@ -397,17 +397,23 @@ footer strong{color:var(--navy)}
   min-height:500px;
   padding:42px;
   color:white;
-  background:
-    linear-gradient(125deg,#102A43 0%,#102A43 62%,#173D5B 100%);
+  background:linear-gradient(
+    125deg,
+    #D92735 0%,
+    #A9233B 23%,
+    #173653 58%,
+    #071B36 100%
+  );
   border:0;
+  border-radius:26px;
   display:grid;
   grid-template-columns:minmax(0,1fr) 150px;
   column-gap:12px;
   align-items:stretch;
-  box-shadow:0 22px 50px #102A4325;
+  box-shadow:0 24px 55px #102A4330;
 }
 
-/* Formas gráficas propias: sin las rayas del home */
+/* Detalles gráficos integrados al degradado */
 .resultcard:before{
   content:"";
   position:absolute;
@@ -417,8 +423,7 @@ footer strong{color:var(--navy)}
   right:-155px;
   top:-155px;
   border-radius:50%;
-  background:var(--red);
-  opacity:.95;
+  background:radial-gradient(circle,#65C9E85C 0%,#65C9E800 70%);
 }
 .resultcard:after{
   content:"";
@@ -428,7 +433,7 @@ footer strong{color:var(--navy)}
   height:260px;
   right:-85px;
   bottom:-145px;
-  border:42px solid #65C9E830;
+  border:42px solid #FFFFFF16;
   border-radius:50%;
 }
 
@@ -448,7 +453,7 @@ footer strong{color:var(--navy)}
   font-size:10px;
   font-weight:800;
   letter-spacing:2.2px;
-  color:var(--sky);
+  color:#FFFFFFD9;
   text-transform:uppercase;
 }
 .r-label:before{
@@ -464,6 +469,7 @@ footer strong{color:var(--navy)}
   max-width:510px;
   overflow-wrap:anywhere;
   color:#fff;
+  text-shadow:0 3px 20px #071B3633;
 }
 .r-personality{
   display:inline-block;
@@ -475,13 +481,14 @@ footer strong{color:var(--navy)}
   line-height:1.4;
   font-weight:800;
   letter-spacing:.8px;
+  border-radius:5px;
 }
 .r-description{
   max-width:490px;
   margin-top:23px;
   font-size:14px;
   line-height:1.7;
-  color:#E6EAF0;
+  color:#FFFFFFE8;
 }
 .r-bottom{
   margin-top:auto;
@@ -489,7 +496,7 @@ footer strong{color:var(--navy)}
   font-size:10px;
   font-weight:800;
   letter-spacing:1.8px;
-  color:#FFFFFFB8;
+  color:#FFFFFFC9;
 }
 .r-car{
   position:relative;
@@ -550,6 +557,7 @@ footer strong{color:var(--navy)}
     grid-template-columns:minmax(0,1fr) 85px;
     min-height:520px;
     column-gap:4px;
+    border-radius:22px;
   }
   .resultcard h2{
     font-size:clamp(30px,8vw,43px);
@@ -572,6 +580,7 @@ footer strong{color:var(--navy)}
   .resultcard{
     grid-template-columns:minmax(0,1fr) 60px;
     padding:23px;
+    border-radius:19px;
   }
   .r-car{font-size:51px}
   .resultcard h2{font-size:30px}
@@ -587,24 +596,20 @@ footer strong{color:var(--navy)}
 </header>
 
 <main id="home">
-
   <section class="wrap hero">
     <div class="pattern-lines"></div>
 
     <div class="hero-copy">
       <div class="eyebrow">Una experiencia para descubrirte</div>
-
       <h1>
         TU VIDA<br>
         TIENE <span class="red">ADN</span><br>
         SUZUKI.
       </h1>
-
       <p>
         <strong>HAY ALGO DE SUZUKI EN TI.</strong>
         Tu forma de ver la vida dice mucho de ti. Responde unas preguntas y descubre qué personalidad Suzuki va contigo.
       </p>
-
       <button class="cta" onclick="startQuiz()">DESCUBRIR MI MATCH ↗</button>
       <div class="tiny">9 preguntas · 13 personalidades · 1 match muy tuyo</div>
     </div>
@@ -612,7 +617,6 @@ footer strong{color:var(--navy)}
     <div class="art">
       <div class="art-circle"></div>
       <div class="sticker one">¿QUÉ SUZUKI VA CONTIGO?</div>
-
       <div class="art-card">
         <div class="card-content">
           <div class="card-tag">DESCUBRE TU PERSONALIDAD</div>
@@ -621,7 +625,6 @@ footer strong{color:var(--navy)}
           <div class="hero-car">🚗</div>
         </div>
       </div>
-
       <div class="sticker two">TU MATCH TE ESPERA ✳</div>
     </div>
   </section>
@@ -632,7 +635,6 @@ footer strong{color:var(--navy)}
     <p class="lead">
       Responde unas preguntas sobre tus gustos, tu personalidad y tu manera de vivir. Al final descubrirás cuál de las 13 personalidades Suzuki se parece más a ti.
     </p>
-
     <div class="steps">
       <div class="step">
         <b>01</b>
@@ -651,7 +653,6 @@ footer strong{color:var(--navy)}
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="wrap">
@@ -681,15 +682,12 @@ footer strong{color:var(--navy)}
       <div class="brand">SUZUKI<span> MATCH</span></div>
       <button class="close" onclick="closeResult()">×</button>
     </div>
-
     <div class="resultcard" id="resultcard"></div>
-
     <div class="result-actions">
       <button class="cta" onclick="downloadCard()">DESCARGAR MI ADN ↓</button>
       <button class="secondary" onclick="shareProfile()">COMPARTIR ↗</button>
       <button class="secondary" onclick="restart()">VOLVER A JUGAR</button>
     </div>
-
     <div class="matchnote">
       <strong>Tu personalidad Suzuki ya tiene nombre.</strong><br>
       Esta versión muestra tu resultado en este dispositivo. La comunidad y las coincidencias entre perfiles se desarrollarán en una siguiente etapa.
@@ -974,7 +972,7 @@ function shareProfile(){
  }else alert(msg);
 }
 
-/* DESCARGA: MISMO LENGUAJE VISUAL QUE LA TARJETA */
+/* DESCARGA: DEGRADADO Y ESQUINAS REDONDEADAS */
 function downloadCard(){
  const p=window.lastProfile;
  if(!p)return;
@@ -984,35 +982,44 @@ function downloadCard(){
  c.height=1350;
  const x=c.getContext('2d');
 
- /* Fondo */
+ const radius=54;
+
+ /* Recorte redondeado: las esquinas quedan transparentes */
+ x.beginPath();
+ x.roundRect(0,0,c.width,c.height,radius);
+ x.clip();
+
+ /* Degradado principal */
  const g=x.createLinearGradient(0,0,1080,1350);
- g.addColorStop(0,'#102A43');
- g.addColorStop(.7,'#102A43');
- g.addColorStop(1,'#173D5B');
+ g.addColorStop(0,'#D92735');
+ g.addColorStop(.22,'#A9233B');
+ g.addColorStop(.52,'#173653');
+ g.addColorStop(1,'#071B36');
  x.fillStyle=g;
  x.fillRect(0,0,1080,1350);
 
- /* Formas gráficas, sin tramado */
- x.fillStyle='#D92735';
- x.beginPath();
- x.arc(1040,40,330,0,Math.PI*2);
- x.fill();
+ /* Luz y formas decorativas */
+ const glow=x.createRadialGradient(930,130,20,930,130,460);
+ glow.addColorStop(0,'rgba(101,201,232,.34)');
+ glow.addColorStop(1,'rgba(101,201,232,0)');
+ x.fillStyle=glow;
+ x.fillRect(450,0,630,650);
 
- x.strokeStyle='rgba(101,201,232,.22)';
- x.lineWidth=42;
+ x.strokeStyle='rgba(255,255,255,.13)';
+ x.lineWidth=38;
  x.beginPath();
- x.arc(1050,1240,230,0,Math.PI*2);
+ x.arc(1080,1260,230,0,Math.PI*2);
  x.stroke();
 
- /* Etiqueta superior */
+ /* Etiqueta */
  x.fillStyle='#65C9E8';
  x.fillRect(72,110,42,6);
 
- x.fillStyle='#65C9E8';
+ x.fillStyle='#FFFFFF';
  x.font='bold 27px Arial';
  x.fillText('ESTE ES TU MATCH',72,165);
 
- /* Modelo protagonista */
+ /* Modelo */
  x.fillStyle='#FFFFFF';
  x.font='bold 76px Arial';
 
@@ -1044,17 +1051,18 @@ function downloadCard(){
  const pillWidth=Math.min(x.measureText(personalityText).width+54,900);
 
  x.fillStyle='#65C9E8';
- x.fillRect(72,personalityY-38,pillWidth,62);
+ x.beginPath();
+ x.roundRect(72,personalityY-38,pillWidth,62,8);
+ x.fill();
 
  x.fillStyle='#102A43';
  x.fillText(personalityText,98,personalityY);
 
- /* Descripción breve */
- x.fillStyle='#E6EAF0';
+ /* Descripción */
+ x.fillStyle='#FFFFFFE8';
  x.font='27px Arial';
 
- const description=p.desc;
- const words=description.split(' ');
+ const words=p.desc.split(' ');
  const maxWidth=820;
  let line='';
  let descY=personalityY+115;
