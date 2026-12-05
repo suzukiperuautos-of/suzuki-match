@@ -425,10 +425,8 @@ footer strong{color:var(--navy)}
   grid-template-columns:minmax(0,1fr) 150px;
   column-gap:12px;
   align-items:stretch;
-  box-shadow:0 24px 55px #102A4330;
 }
 
-/* BRILLO CELESTE A LA DERECHA */
 .resultcard:before{
   content:"";
   position:absolute;
@@ -452,7 +450,6 @@ footer strong{color:var(--navy)}
   border-radius:50%;
 }
 
-/* ISOTIPO ARRIBA A LA IZQUIERDA */
 .result-logo{
   position:absolute;
   top:27px;
@@ -934,17 +931,22 @@ function startQuiz(){
  document.getElementById('quizOverlay').classList.add('show');
  renderQuestion();
 }
+
 function closeQuiz(){
  document.getElementById('quizOverlay').classList.remove('show');
 }
+
 function renderQuestion(){
  const q=questions[current];
+
  document.getElementById('qcount').textContent=`PREGUNTA ${current+1} DE ${questions.length}`;
  document.getElementById('bar').style.width=(current/questions.length*100)+'%';
  document.getElementById('question').textContent=q.q;
  document.getElementById('back').style.visibility=current===0?'hidden':'visible';
+
  const box=document.getElementById('answers');
  box.innerHTML='';
+
  q.a.forEach(([label,archetype,model])=>{
   const b=document.createElement('button');
   b.className='answer';
@@ -953,15 +955,21 @@ function renderQuestion(){
   box.appendChild(b);
  });
 }
+
 function choose(archetype,model){
  answers[current]={archetype,model};
+
  if(current<questions.length-1){
   current++;
   renderQuestion();
  }else showResult();
 }
+
 function prevQuestion(){
- if(current>0){current--;renderQuestion();}
+ if(current>0){
+  current--;
+  renderQuestion();
+ }
 }
 
 function showResult(){
@@ -982,8 +990,13 @@ function showResult(){
  const winningArchetype=Object.keys(archetypeTotals).sort((a,b)=>{
   const sa=(archetypeScores[a]||0)/archetypeTotals[a];
   const sb=(archetypeScores[b]||0)/archetypeTotals[b];
+
   if(sb!==sa)return sb-sa;
-  if((archetypeScores[b]||0)!==(archetypeScores[a]||0))return (archetypeScores[b]||0)-(archetypeScores[a]||0);
+
+  if((archetypeScores[b]||0)!==(archetypeScores[a]||0)){
+   return (archetypeScores[b]||0)-(archetypeScores[a]||0);
+  }
+
   return (latestArchetype[b]??-1)-(latestArchetype[a]??-1);
  })[0];
 
@@ -992,12 +1005,18 @@ function showResult(){
  const winningModel=candidates.sort((a,b)=>{
   const sa=(modelScores[a]||0)/modelTotals[a];
   const sb=(modelScores[b]||0)/modelTotals[b];
+
   if(sb!==sa)return sb-sa;
-  if((modelScores[b]||0)!==(modelScores[a]||0))return (modelScores[b]||0)-(modelScores[a]||0);
+
+  if((modelScores[b]||0)!==(modelScores[a]||0)){
+   return (modelScores[b]||0)-(modelScores[a]||0);
+  }
+
   return (latestModel[b]??-1)-(latestModel[a]??-1);
  })[0];
 
  const p=profiles[winningModel];
+
  document.getElementById('quizOverlay').classList.remove('show');
 
  document.getElementById('resultcard').innerHTML=`
@@ -1013,71 +1032,73 @@ function showResult(){
  `;
 
  document.getElementById('resultOverlay').classList.add('show');
+
  window.lastProfile=p;
  window.lastModel=winningModel;
+
  document.getElementById('bar').style.width='100%';
 }
 
 function closeResult(){
  document.getElementById('resultOverlay').classList.remove('show');
 }
+
 function restart(){
  closeResult();
  startQuiz();
 }
 
-function shareProfile(){
- const p=window.lastProfile;
- if(!p)return;
- const msg=`Mi Suzuki Match es ${p.model}. Mi personalidad es ${p.name}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
- if(navigator.share){
-  navigator.share({title:'Mi Suzuki Match',text:msg}).catch(()=>{});
- }else if(navigator.clipboard){
-  navigator.clipboard.writeText(msg).then(()=>alert('¡Texto copiado! Ya puedes compartirlo.')).catch(()=>alert(msg));
- }else alert(msg);
-}
+/* ==========================================
+   TARJETA PARA INSTAGRAM STORIES
+   FORMATO 1080 x 1920
+========================================== */
 
-/* DESCARGA: DEGRADADO, ESQUINAS REDONDEADAS E ISOTIPO */
-async function downloadCard(){
+async function createStoryCard(){
  const p=window.lastProfile;
- if(!p)return;
+ if(!p)return null;
 
  const c=document.createElement('canvas');
  c.width=1080;
- c.height=1350;
+ c.height=1920;
+
  const x=c.getContext('2d');
 
- const radius=54;
+ /* FONDO CON DEGRADADO */
+ const g=x.createLinearGradient(0,0,1080,1920);
 
- /* RECORTE REDONDEADO */
- x.beginPath();
- x.roundRect(0,0,c.width,c.height,radius);
- x.clip();
-
- /* DEGRADADO INVERTIDO: OSCURO A LA IZQUIERDA, ROJO A LA DERECHA */
- const g=x.createLinearGradient(0,0,1080,1350);
  g.addColorStop(0,'#071B36');
  g.addColorStop(.42,'#173653');
  g.addColorStop(.76,'#A9233B');
  g.addColorStop(1,'#D92735');
- x.fillStyle=g;
- x.fillRect(0,0,1080,1350);
 
- /* LUZ CELESTE EN LA PARTE SUPERIOR DERECHA */
- const glow=x.createRadialGradient(930,130,20,930,130,460);
- glow.addColorStop(0,'rgba(101,201,232,.34)');
+ x.fillStyle=g;
+ x.fillRect(0,0,c.width,c.height);
+
+ /* BRILLO CELESTE */
+ const glow=x.createRadialGradient(900,180,20,900,180,550);
+
+ glow.addColorStop(0,'rgba(101,201,232,.38)');
  glow.addColorStop(1,'rgba(101,201,232,0)');
+
  x.fillStyle=glow;
- x.fillRect(450,0,630,650);
+ x.fillRect(350,0,730,750);
 
  /* FORMAS DECORATIVAS */
- x.strokeStyle='rgba(255,255,255,.13)';
- x.lineWidth=38;
+ x.strokeStyle='rgba(255,255,255,.12)';
+ x.lineWidth=42;
+
  x.beginPath();
- x.arc(1080,1260,230,0,Math.PI*2);
+ x.arc(1080,1530,280,0,Math.PI*2);
  x.stroke();
 
- /* ISOTIPO SUZUKI ARRIBA A LA IZQUIERDA */
+ x.strokeStyle='rgba(101,201,232,.12)';
+ x.lineWidth=5;
+
+ x.beginPath();
+ x.arc(0,1100,360,0,Math.PI*2);
+ x.stroke();
+
+ /* LOGO SUZUKI */
  const logo=new Image();
  logo.src='S.png';
 
@@ -1087,96 +1108,219 @@ async function downloadCard(){
     logo.onload=resolve;
     logo.onerror=reject;
    });
-  }else if(logo.naturalWidth===0){
-   throw new Error('No se pudo cargar el isotipo');
   }
 
-  x.drawImage(logo,72,55,105,105);
+  if(logo.naturalWidth>0){
+   x.drawImage(logo,76,85,125,125);
+  }
  }catch(error){
-  console.warn('No se pudo cargar el isotipo Suzuki en la descarga:',error);
+  console.warn('No se pudo cargar el isotipo Suzuki:',error);
  }
 
- /* ETIQUETA */
+ /* ETIQUETA SUPERIOR */
  x.fillStyle='#65C9E8';
- x.fillRect(72,185,42,6);
+ x.fillRect(80,285,48,7);
 
  x.fillStyle='#FFFFFF';
- x.font='bold 27px Arial';
- x.fillText('ESTE ES TU MATCH',72,225);
+ x.font='bold 29px Arial';
+ x.fillText('ESTE ES TU MATCH',80,345);
 
  /* MODELO */
- x.fillStyle='#FFFFFF';
- x.font='bold 76px Arial';
-
  const modelWords=p.model.split(' ');
  let modelLines=[];
  let modelLine='';
 
+ x.font='bold 83px Arial';
+
  modelWords.forEach(word=>{
   const test=modelLine?modelLine+' '+word:word;
-  if(x.measureText(test).width>850 && modelLine){
+
+  if(x.measureText(test).width>910 && modelLine){
    modelLines.push(modelLine);
    modelLine=word;
   }else{
    modelLine=test;
   }
  });
+
  if(modelLine)modelLines.push(modelLine);
 
- let y=350;
+ let y=510;
+
  modelLines.forEach(line=>{
-  x.fillText(line,72,y);
-  y+=92;
+  x.fillStyle='#FFFFFF';
+  x.fillText(line,80,y);
+  y+=105;
  });
 
  /* PERSONALIDAD */
- const personalityY=y+35;
- x.font='bold 27px Arial';
  const personalityText='TU PERSONALIDAD: '+p.name;
- const pillWidth=Math.min(x.measureText(personalityText).width+54,900);
+
+ x.font='bold 25px Arial';
+
+ const pillWidth=Math.min(
+  x.measureText(personalityText).width+50,
+  920
+ );
+
+ const pillY=y+15;
 
  x.fillStyle='#65C9E8';
  x.beginPath();
- x.roundRect(72,personalityY-38,pillWidth,62,8);
+ x.roundRect(80,pillY-39,pillWidth,66,10);
  x.fill();
 
  x.fillStyle='#102A43';
- x.fillText(personalityText,98,personalityY);
+ x.fillText(personalityText,105,pillY+5);
 
  /* DESCRIPCIÓN */
- x.fillStyle='#FFFFFFE8';
- x.font='27px Arial';
+ x.fillStyle='#FFFFFF';
+ x.font='31px Arial';
 
+ const maxWidth=900;
+ const lineHeight=49;
  const words=p.desc.split(' ');
- const maxWidth=820;
+
  let line='';
- let descY=personalityY+115;
+ let descY=pillY+115;
 
  words.forEach(word=>{
   const test=line?line+' '+word:word;
+
   if(x.measureText(test).width>maxWidth && line){
-   x.fillText(line,72,descY);
+   x.fillText(line,80,descY);
    line=word;
-   descY+=42;
+   descY+=lineHeight;
   }else{
    line=test;
   }
  });
- if(line)x.fillText(line,72,descY);
+
+ if(line){
+  x.fillText(line,80,descY);
+ }
 
  /* VEHÍCULO */
- x.font='170px Arial';
- x.fillText(p.car,760,1080);
+ x.font='190px Arial';
+ x.textAlign='right';
+ x.fillText(p.car,950,1585);
+ x.textAlign='left';
+
+ /* LÍNEA DECORATIVA */
+ x.fillStyle='#65C9E8';
+ x.fillRect(80,1680,920,3);
 
  /* CIERRE */
  x.fillStyle='#FFFFFF';
- x.font='bold 29px Arial';
- x.fillText('HAY ALGO DE SUZUKI EN TI.',72,1250);
+ x.font='bold 34px Arial';
+ x.fillText('HAY ALGO DE SUZUKI EN TI.',80,1770);
 
- const a=document.createElement('a');
- a.download='mi-suzuki-match.png';
- a.href=c.toDataURL('image/png');
- a.click();
+ x.fillStyle='rgba(255,255,255,.75)';
+ x.font='bold 22px Arial';
+ x.fillText('#SUZUKIMATCH',80,1820);
+
+ return c;
+}
+
+/* ==========================================
+   DESCARGAR TARJETA DE STORIES
+========================================== */
+
+async function downloadCard(){
+ try{
+  const canvas=await createStoryCard();
+  if(!canvas)return;
+
+  const blob=await new Promise(resolve=>{
+   canvas.toBlob(resolve,'image/png');
+  });
+
+  if(!blob)throw new Error('No se pudo generar la imagen');
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download='mi-suzuki-match-stories.png';
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+ }catch(error){
+  console.error(error);
+  alert('No pudimos generar tu tarjeta. Inténtalo nuevamente.');
+ }
+}
+
+/* ==========================================
+   COMPARTIR IMAGEN
+========================================== */
+
+async function shareProfile(){
+ const p=window.lastProfile;
+ if(!p)return;
+
+ const msg=`Mi Suzuki Match es ${p.model}. Mi personalidad es ${p.name}. ${p.line} ¿Cuál es la tuya? #SuzukiMatch`;
+
+ try{
+  const canvas=await createStoryCard();
+  if(!canvas)return;
+
+  const blob=await new Promise(resolve=>{
+   canvas.toBlob(resolve,'image/png');
+  });
+
+  if(!blob)throw new Error('No se pudo generar la imagen');
+
+  const file=new File(
+   [blob],
+   'mi-suzuki-match-stories.png',
+   {type:'image/png'}
+  );
+
+  /* COMPARTIR IMAGEN DESDE EL MENÚ NATIVO */
+  if(
+   navigator.share &&
+   navigator.canShare &&
+   navigator.canShare({files:[file]})
+  ){
+   await navigator.share({
+    files:[file],
+    title:'Mi Suzuki Match',
+    text:msg
+   });
+
+  }else{
+   /* ALTERNATIVA: DESCARGAR LA IMAGEN */
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement('a');
+
+   a.href=url;
+   a.download='mi-suzuki-match-stories.png';
+
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+   alert(
+    '¡Tu tarjeta está lista! La descargamos para que puedas subirla a tus Instagram Stories.'
+   );
+  }
+
+ }catch(error){
+  if(error.name==='AbortError'){
+   return;
+  }
+
+  console.error(error);
+
+  alert('No pudimos compartir tu tarjeta. Prueba con el botón DESCARGAR MI ADN.');
+ }
 }
 </script>
 </body>
