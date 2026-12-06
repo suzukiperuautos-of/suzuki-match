@@ -32,7 +32,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
   <div class="home-brand"><img src="Logo_Suzuki_vertical.png" alt="Suzuki"></div>
   <div class="edition">Descubre tu ADN · 2026</div>
 </header>
-
 <main id="home">
 <section class="wrap hero">
  <div class="hero-copy">
@@ -59,16 +58,12 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
 </section>
 </main>
 <footer class="wrap"><div><strong>SUZUKI MATCH</strong> · TU VIDA TIENE ADN SUZUKI</div><div>Experiencia conceptual</div></footer>
-
-<!-- TEST -->
 <div class="overlay" id="quizOverlay"><div class="panel">
  <div class="top"><div class="brand">SUZUKI<span>MATCH</span></div><button class="close" onclick="closeQuiz()">×</button></div>
  <div class="progress"><div class="bar" id="bar"></div></div><div class="qcount" id="qcount"></div>
  <h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
  <button class="back" id="back" onclick="prevQuestion()">← Volver</button>
 </div></div>
-
-<!-- RESULTADO -->
 <div class="overlay" id="resultOverlay"><div class="panel">
  <div class="top"><div class="brand">SUZUKI<span>MATCH</span></div><button class="close" onclick="closeResult()">×</button></div>
  <div class="resultcard" id="resultcard"></div>
@@ -80,8 +75,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
  </div>
  <div class="note"><strong>Tu personalidad Suzuki ya tiene nombre.</strong><br>Ahora puedes conocer a quienes también tienen algo de Suzuki en su vida.</div>
 </div></div>
-
-<!-- REGISTRO -->
 <div class="overlay" id="registrationOverlay"><div class="panel">
  <div class="top"><div class="brand">SUZUKI<span>MATCH</span></div><button class="close" onclick="closeRegistration()">×</button></div>
  <div class="form-card">
@@ -131,8 +124,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
   </form>
  </div>
 </div></div>
-
-<!-- COMUNIDAD -->
 <div class="overlay" id="communityOverlay"><div class="panel">
  <div class="top"><div class="brand">SUZUKI<span>MATCH</span></div><button class="close" onclick="closeCommunity()">×</button></div>
  <div class="community-card" id="communityHome">
@@ -152,16 +143,29 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
  </div>
 </div></div>
 <script>
-/* CONFIGURACIÓN SUPABASE
-   1. Crea un proyecto en supabase.com.
-   2. Copia Project URL y anon/public key.
-   3. Pégalos aquí y ejecuta el SQL que acompaña este archivo.
-   Mientras estén vacíos, la experiencia funciona en modo demostración local.
-*/
+/* CONFIGURACIÓN SUPABASE */
 const SUPABASE_URL = "https://qttpqveqwgpmtmmseadn.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_BB_z5EYYHuWNefAF4FgiuQ_9T6z7oBF";
-const supabaseReady = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
-const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+/* CAMBIO IMPORTANTE:
+   Si Supabase falla al inicializarse, el test seguirá funcionando
+   en modo demostración en lugar de detener todo el JavaScript.
+*/
+let db = null;
+let supabaseReady = false;
+
+try {
+  if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    supabaseReady = true;
+  } else {
+    console.warn("Supabase no está disponible. Se usará el modo demostración.");
+  }
+} catch (error) {
+  console.error("Error al iniciar Supabase:", error);
+  db = null;
+  supabaseReady = false;
+}
 
 const questions=[
 {q:"Te cancelan todos tus pendientes y tienes el día libre. ¿Qué haces?",a:[["Me escapo a algún lugar fuera de la ciudad.","Explorador","Jimny 3P"],["Aprovecho para hacer algo que tenía ganas de probar.","Versátil","Fronx"],["Me quedo en casa y disfruto no tener nada pendiente.","Práctico","Alto"],["Organizo algo para pasar el día con mi gente.","Familiar","XL7"]]},
@@ -190,8 +194,7 @@ const profiles={
 "APV":{archetype:"Familiar",personality:"Multifacético",name:"FAMILIAR MULTIFACÉTICO",line:"Siempre hay una forma de sumar.",model:"SUZUKI APV",car:"🚐",desc:"Tienes facilidad para reunir personas, organizar encuentros y desenvolverte en situaciones muy distintas. Disfrutas ser parte de diferentes experiencias y siempre encuentras una forma de aportar. Eres sociable, colaborador y tienes una gran capacidad para hacer que las cosas sucedan."},
 "Across":{archetype:"Innovador",personality:"Vanguardista",name:"INNOVADOR VANGUARDISTA",line:"Movimiento hecho arte.",model:"SUZUKI ACROSS",car:"🚘",desc:"Disfrutas rodearte de aquello que combina tecnología, diseño y sofisticación. Te atraen las propuestas innovadoras, los detalles bien pensados y las experiencias que despiertan tus sentidos. Tienes una personalidad segura, un estilo propio y una presencia que destaca naturalmente. Para ti, cada detalle cuenta y hasta la forma de moverte puede convertirse en una expresión de arte."}
 };
-
-const families=[
+  const families=[
 {name:"Exploradores",key:"Explorador",desc:"Aventureros y sociables",emoji:"🏕️"},
 {name:"Urbanos",key:"Urbano",desc:"Ágiles, creativos e independientes",emoji:"🏙️"},
 {name:"Versátiles",key:"Versátil",desc:"Inquietos y evolutivos",emoji:"🌊"},
@@ -225,10 +228,24 @@ function showResult(){
 }
 function closeResult(){document.getElementById('resultOverlay').classList.remove('show')}
 function restart(){closeResult();startQuiz()}
-  function zodiac(dateValue){
- if(!dateValue)return "";const d=new Date(dateValue+"T12:00:00");const day=d.getDate(),month=d.getMonth()+1;
- const signs=[["Capricornio",1,19],["Acuario",1,20],["Piscis",2,19],["Aries",3,21],["Tauro",4,20],["Géminis",5,21],["Cáncer",6,21],["Leo",7,23],["Virgo",8,23],["Libra",9,23],["Escorpio",10,23],["Sagitario",11,22],["Capricornio",12,22]];
- let sign="Capricornio";for(let i=0;i<signs.length;i++){const [s,m,cut]=signs[i];if(month===m&&day>=cut)sign=s;if(month===m+1&&day<cut)sign=s}return sign;
+
+/* CÁLCULO CORREGIDO DEL SIGNO ZODIACAL */
+function zodiac(dateValue){
+ if(!dateValue)return "";
+ const d=new Date(dateValue+"T12:00:00");
+ const day=d.getDate(),month=d.getMonth()+1;
+ if((month===1&&day>=20)||(month===2&&day<=18))return "Acuario";
+ if((month===2&&day>=19)||(month===3&&day<=20))return "Piscis";
+ if((month===3&&day>=21)||(month===4&&day<=19))return "Aries";
+ if((month===4&&day>=20)||(month===5&&day<=20))return "Tauro";
+ if((month===5&&day>=21)||(month===6&&day<=20))return "Géminis";
+ if((month===6&&day>=21)||(month===7&&day<=22))return "Cáncer";
+ if((month===7&&day>=23)||(month===8&&day<=22))return "Leo";
+ if((month===8&&day>=23)||(month===9&&day<=22))return "Virgo";
+ if((month===9&&day>=23)||(month===10&&day<=22))return "Libra";
+ if((month===10&&day>=23)||(month===11&&day<=21))return "Escorpio";
+ if((month===11&&day>=22)||(month===12&&day<=21))return "Sagitario";
+ return "Capricornio";
 }
 function updateZodiac(){const value=document.getElementById('birthDate').value;document.getElementById('zodiacPreview').textContent=value?`Tu signo zodiacal es ${zodiac(value)} ✨`:"Tu signo zodiacal aparecerá aquí cuando ingreses tu fecha de nacimiento ✨"}
 function toggleConditional(){
@@ -242,13 +259,10 @@ function toggleConditional(){
  document.getElementById('alias').required=visibility==='identified';
 }
 function fillModels(){["ownedModel","wantedModel"].forEach(id=>{const s=document.getElementById(id);modelOptions.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;s.appendChild(o)})})}
-function openRegistration(){
- if(!lastProfile){alert('Primero completa el test Suzuki Match.');return}
- closeResult();document.getElementById('registrationOverlay').classList.add('show');
-}
+function openRegistration(){if(!lastProfile){alert('Primero completa el test Suzuki Match.');return}closeResult();document.getElementById('registrationOverlay').classList.add('show')}
 function closeRegistration(){document.getElementById('registrationOverlay').classList.remove('show')}
 function closeCommunity(){document.getElementById('communityOverlay').classList.remove('show')}
-function showPrivacy(e){e.preventDefault();alert('Aviso de privacidad: antes de publicar esta experiencia, Suzuki deberá completar aquí la identidad del responsable del tratamiento, finalidades, destinatarios, plazo de conservación, canales para ejercer derechos ARCO y enlace a su política de privacidad. La autorización para aparecer en el muro, mostrar Instagram y recibir publicidad debe ser específica y diferenciada.');}
+function showPrivacy(e){e.preventDefault();alert('Aviso de privacidad: antes de publicar esta experiencia, Suzuki deberá completar aquí la identidad del responsable del tratamiento, finalidades, destinatarios, plazo de conservación, canales para ejercer derechos ARCO y enlace a su política de privacidad. La autorización para aparecer en el muro, mostrar Instagram y recibir publicidad debe ser específica y diferenciada.')}
 function familyCardMarkup(f){return `<button class="family" onclick="openFamily('${f.key}')"><strong>${f.name}</strong><span>${f.desc}</span></button>`}
 function renderFamilyCards(){document.getElementById('familyGrid').innerHTML=families.map(familyCardMarkup).join('')}
 function getLocalMembers(){try{return JSON.parse(localStorage.getItem('suzukiMatchMembers')||'[]')}catch(e){return[]}}
@@ -280,11 +294,10 @@ async function showAllMembers(){
 function backToFamilies(){document.getElementById('familyWall').style.display='none';document.getElementById('communityHome').style.display='block'}
 async function updateCommunityCount(){
  try{const members=await fetchMembers();const visible=members.filter(m=>m.visibility!=='private').length;document.getElementById('communityCount').textContent=`${visible} ${visible===1?'integrante':'integrantes'}`}
- catch(e){document.getElementById('communityCount').textContent='';}
+ catch(e){document.getElementById('communityCount').textContent=''}
 }
 async function saveRegistration(payload){
  if(supabaseReady){
-  // Los datos personales van a una tabla privada; el muro recibe solo los campos autorizados.
   const {error:privateError}=await db.from('suzuki_match_registrations').insert({
    full_name:payload.full_name,email:payload.email,phone:payload.phone,birth_date:payload.birth_date,zodiac:payload.zodiac,
    ownership:payload.ownership,owned_model:payload.owned_model,wanted_model:payload.wanted_model,
@@ -306,7 +319,6 @@ async function saveRegistration(payload){
   }
   return {visibility:'private'};
  }
- // Modo demostración: no persistimos datos personales ni de contacto en el navegador.
  const members=getLocalMembers();
  if(payload.visibility!=='private'){
   const local={id:'local-'+Date.now(),alias:payload.visibility==='identified'?payload.alias:null,family:payload.family,personality:payload.personality,visibility:payload.visibility,zodiac:payload.visibility==='anonymous'?payload.zodiac:null,detail:payload.visibility==='anonymous'?payload.detail:null,instagram:payload.instagram_public?payload.instagram:null,instagram_public:payload.instagram_public,created_at:new Date().toISOString()};
@@ -329,14 +341,10 @@ document.getElementById('registrationForm').addEventListener('submit',async e=>{
   full_name:document.getElementById('fullName').value.trim(),
   email:document.getElementById('email').value.trim(),
   phone:document.getElementById('phone').value.trim(),
-  birth_date:birth,
-  zodiac:zodiac(birth),
-  ownership,
+  birth_date:birth,zodiac:zodiac(birth),ownership,
   owned_model:ownership==='owner'?owned:null,
   wanted_model:ownership==='interested'?wanted:null,
-  family:profile.archetype,
-  personality:profile.name,
-  matched_model:lastModel,
+  family:profile.archetype,personality:profile.name,matched_model:lastModel,
   visibility,
   alias:visibility==='identified'?document.getElementById('alias').value.trim():null,
   detail:visibility==='anonymous'?document.getElementById('memberDetail').value:null,
@@ -353,7 +361,6 @@ document.getElementById('registrationForm').addEventListener('submit',async e=>{
  }catch(err){console.error(err);msg.textContent='No pudimos guardar tu registro. Revisa la conexión e inténtalo nuevamente.'}
  finally{btn.disabled=false;btn.textContent='ENVIAR Y CONOCER LA COMUNIDAD ↗'}
 });
-
 document.getElementById('birthDate').addEventListener('change',updateZodiac);
 document.querySelectorAll('input[name="ownership"],input[name="visibility"]').forEach(el=>el.addEventListener('change',toggleConditional));
 fillModels();renderFamilyCards();
