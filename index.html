@@ -274,7 +274,7 @@ async function fetchMembers(){
 function memberCard(m){
  if(m.visibility==='private')return '';
  if(m.visibility==='anonymous')return `<article class="member"><div class="avatar">✦</div><div><strong>Una persona más de la familia</strong><small>${m.family}${m.zodiac?' · '+m.zodiac:''}${m.detail?' · '+m.detail:''}</small></div></article>`;
- return `<article class="member"><div class="avatar">✳</div><div><strong>${escapeHTML(m.alias||'Integrante Suzuki')}</strong><small>${m.personality||m.family}${m.instagram_public&&m.instagram?' · '+escapeHTML(m.instagram):''}</small></div></article>`;
+ return `<article class="member"><div class="avatar">✳</div><div><strong>${escapeHTML(m.alias||'Integrante Suzuki')}</strong><small>${m.personality||m.family}${m.instagram?' · '+escapeHTML(m.instagram):''}</small></div></article>`;
 }
 function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function openFamily(key){
