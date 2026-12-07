@@ -268,7 +268,7 @@ function renderFamilyCards(){document.getElementById('familyGrid').innerHTML=fam
 function getLocalMembers(){try{return JSON.parse(localStorage.getItem('suzukiMatchMembers')||'[]')}catch(e){return[]}}
 async function fetchMembers(){
  if(!supabaseReady)return getLocalMembers();
- const {data,error}=await db.from('suzuki_match_members').select('id,alias,family,personality,visibility,zodiac,detail,instagram,instagram_public,created_at').order('created_at',{ascending:false});
+ const {data,error}=await db.from('suzuki_match_public_community').select('id,alias,family,personality,visibility,zodiac,detail,instagram,created_at').order('created_at',{ascending:false});
  if(error)throw error;return data||[];
 }
 function memberCard(m){
