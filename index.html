@@ -268,7 +268,25 @@ function toggleConditional(){
  document.getElementById('instagramWrap').classList.toggle('show',visibility==='identified');
  document.getElementById('alias').required=visibility==='identified';
 }
-function fillModels(){["ownedModel","wantedModel"].forEach(id=>{const s=document.getElementById(id);modelOptions.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;s.appendChild(o)})})}
+function fillModels(){
+ ["ownedModel","wantedModel"].forEach(id=>{
+  const s=document.getElementById(id);
+
+  modelOptions.forEach(m=>{
+   const o=document.createElement('option');
+   o.value=m;
+   o.textContent=m;
+   s.appendChild(o);
+  });
+
+  if(id==='ownedModel'){
+   const other=document.createElement('option');
+   other.value='Otro';
+   other.textContent='Otro';
+   s.appendChild(other);
+  }
+ });
+}
 function openRegistration(){if(!lastProfile){alert('Primero completa el test Suzuki Match.');return}closeResult();document.getElementById('registrationOverlay').classList.add('show')}
 function closeRegistration(){document.getElementById('registrationOverlay').classList.remove('show')}
 function closeCommunity(){document.getElementById('communityOverlay').classList.remove('show')}
