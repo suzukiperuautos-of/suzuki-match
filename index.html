@@ -306,16 +306,18 @@ async function saveRegistration(payload){
    instagram_public:payload.instagram_public,marketing_consent:payload.marketing_consent,data_consent:payload.data_consent
   });
   if(privateError)throw privateError;
-  if(payload.visibility!=='private'){
-   const {data,error}=await db.from('suzuki_match_members').insert({
+  
+if(payload.visibility!=='private'){
+   const {error}=await db.from('suzuki_match_members').insert({
     alias:payload.visibility==='identified'?payload.alias:null,
     family:payload.family,personality:payload.personality,visibility:payload.visibility,
     zodiac:payload.visibility==='anonymous'?payload.zodiac:null,
     detail:payload.visibility==='anonymous'?payload.detail:null,
     instagram:payload.instagram_public?payload.instagram:null,
     instagram_public:payload.instagram_public
-   }).select('id,alias,family,personality,visibility,zodiac,detail,instagram,instagram_public').single();
-   if(error)throw error;return data||{visibility:payload.visibility};
+   });
+   if(error)throw error;
+   return {visibility:payload.visibility};
   }
   return {visibility:'private'};
  }
