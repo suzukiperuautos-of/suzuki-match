@@ -367,6 +367,7 @@ document.getElementById('registrationForm').addEventListener('submit',async e=>{
  const visibility=document.querySelector('input[name="visibility"]:checked')?.value;
  const birth=document.getElementById('birthDate').value;
  const owned=document.getElementById('ownedModel').value,wanted=document.getElementById('wantedModel').value;
+ const ownedOther=document.getElementById('ownedOther').value.trim();
  if(!ownership||!visibility){msg.textContent='Completa las opciones obligatorias para continuar.';return}
  if(ownership==='owner'&&!owned){msg.textContent='Selecciona el modelo Suzuki que tienes.';return}
  if(ownership==='interested'&&!wanted){msg.textContent='Selecciona el modelo que te gustaría tener.';return}
