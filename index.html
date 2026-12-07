@@ -96,7 +96,17 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
      <label class="choice"><input type="radio" name="ownership" value="interested"><span><strong>Todavía no, pero quiero uno.</strong><small>Suzuki está entre mis próximos planes.</small></span></label>
     </div>
    </div>
-   <div class="field conditional" id="ownedModelWrap"><label for="ownedModel">¿Qué modelo Suzuki tienes actualmente?</label><select id="ownedModel"><option value="">Selecciona tu modelo</option></select></div>
+   <div class="field conditional" id="ownedModelWrap">
+ <label for="ownedModel">¿Qué modelo Suzuki tienes actualmente?</label>
+ <select id="ownedModel">
+  <option value="">Selecciona tu modelo</option>
+ </select>
+</div>
+
+<div class="field conditional" id="ownedOtherWrap">
+ <label for="ownedOther">¿Qué modelo Suzuki tienes?</label>
+ <input id="ownedOther" maxlength="60" placeholder="Escribe el modelo">
+</div>
    <div class="field conditional" id="wantedModelWrap"><label for="wantedModel">¿Qué modelo Suzuki te gustaría tener?</label><select id="wantedModel"><option value="">Selecciona tu modelo</option></select></div>
    <hr class="section-divider">
    <div class="field"><label>¿Cómo te gustaría ser parte de la comunidad?</label>
