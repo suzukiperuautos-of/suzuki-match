@@ -262,6 +262,11 @@ function toggleConditional(){
  const ownership=document.querySelector('input[name="ownership"]:checked')?.value;
  document.getElementById('ownedModelWrap').classList.toggle('show',ownership==='owner');
  document.getElementById('wantedModelWrap').classList.toggle('show',ownership==='interested');
+
+ const otherSelected=ownership==='owner'&&document.getElementById('ownedModel').value==='Otro';
+ document.getElementById('ownedOtherWrap').classList.toggle('show',otherSelected);
+ document.getElementById('ownedOther').required=otherSelected;
+
  const visibility=document.querySelector('input[name="visibility"]:checked')?.value;
  document.getElementById('aliasWrap').classList.toggle('show',visibility==='identified');
  document.getElementById('detailWrap').classList.toggle('show',visibility==='anonymous');
